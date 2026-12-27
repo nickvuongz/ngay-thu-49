@@ -11,6 +11,7 @@ const POSE={
  tuthe:{hy:-.02,l:[.2,-.44,.13],r:[-.21,-.45,.1],fl:[.12,0,.1,0,.1],fr:[-.12,0,-.11,0,-.5]},
  rinh:{hy:-.27,hz:-.03,hrx:.22,sx:.24,cx:.1,dx:-.42,l:[.15,-.3,.26],r:[-.16,-.32,.22],fl:[.13,0,.2,0,.12],fr:[-.13,0,-.2,.35,-.35]},
  quy:{hy:'knee',hrx:.02,sx:.2,cx:.12,dx:.25,l:[.2,-.5,.1],r:[-.2,-.5,.1],fl:[.1,.05,-.36,1.35,0],fr:[-.1,.05,-.36,1.35,0]},
+ xin:{hy:'knee',hrx:.02,sx:.06,cx:.04,dx:.20,l:[.105,.235,-.055],r:[-.105,.235,-.055],lpx:1,lpy:-.35,lpz:.25,rpx:-1,rpy:-.35,rpz:.25,fl:[.1,.05,-.36,1.35,0],fr:[-.1,.05,-.36,1.35,0]},
  quymot:{hy:-.36,sx:.12,l:[.16,-.34,.24],r:[-.2,-.48,.06],fl:[.12,0,.28,0,.1],fr:[-.11,.05,-.3,1.2,0]},
  ngoi:{hy:-.44,sx:.05,l:[.12,-.4,.3],r:[-.12,-.4,.3],fl:[.1,0,.42,0,.08],fr:[-.1,0,.4,0,-.08]},
  cam:{l:[.035,-.275,.245],r:[-.045,-.255,.265],sx:.05,dx:.3,hl:[-.72,-.30,.35,-.25,.35,-.9],hr:[.72,-.42,.30,.30,.2,-.92],fl:[.1,0,.03,0,.2],fr:[-.1,0,-.03,0,-.2]},
@@ -61,7 +62,7 @@ function makeHuman(L0,opt={}){const L={skin:'#e6b18a',hair:'#1c1014',eye:'#4a2a1
  h.headPos=(o=v3())=>B.head.getWorldPosition(o).add(_f.set(0,.06*s,0));h.update=dt=>poseHuman(h,dt);h.snap=()=>{h.first=1;for(let i=0;i<30;i++)poseHuman(h,.05);if(h.clo)h.clo.forEach(c=>c.init=0)};return h}
 /* sắc thái -> nét mặt */
 const MOODF={tinh:{},dua:{smile:.42,browUp:.25,squint:.12},lanh:{browDn:.32,squint:.22,press:.12},gat:{browDn:.95,sneer:.35,squint:.25},lon:{browDn:.55,eyeWide:.25,browUp:.1},to:{browUp:.3},hoang:{browIn:.95,browUp:.4,eyeWide:.75,sad:.15},buon:{browIn:.9,sad:.5,blinkL:.10,blinkR:.10},met:{blinkL:.12,blinkR:.12,sad:.22,browIn:.35},yeu:{blinkL:.10,blinkR:.10,browIn:.65,sad:.2},nghi:{browDn:.40,squint:.38,browUp:.12},ngac:{browUp:.9,eyeWide:.65,browIn:.2},lung:{browIn:.55,smile:.28,press:.2,browUp:.2},am:{smile:.52,squint:.18,browIn:.2},tham:{browDn:.1}};
-function faceHuman(h,dt){const S=h.S,F=h.fx,m=h.skin.morphTargetInfluences;h.bt-=dt;if(h.bt<0){h.bt=rndf(1.8,5.2)*(Math.random()<.15?.12:1);h.bq=.16}h.bq=Math.max(0,(h.bq||0)-dt);const bk=h.bq>0?Math.sin((1-h.bq/.16)*3.1416):0,shut=S.fall>.5||S.eyes?1:0;
+function faceHuman(h,dt){const S=h.S,F=h.fx,m=h.skin.morphTargetInfluences||(h.face&&h.face.morphTargetInfluences?(h.fm9=h.fm9||[]):null);h.bt-=dt;if(h.bt<0){h.bt=rndf(1.8,5.2)*(Math.random()<.15?.12:1);h.bq=.16}h.bq=Math.max(0,(h.bq||0)-dt);const bk=h.bq>0?Math.sin((1-h.bq/.16)*3.1416):0,shut=S.fall>.5||S.eyes?1:0;
  // mắt: nhìn mục tiêu, thỉnh thoảng liếc rất nhẹ
  h.st-=dt;if(h.st<0){h.st=rndf(.5,2.2);h.jx=rndf(-.055,.055);h.jy=rndf(-.03,.03)}const k9=1-Math.exp(-dt*26);h.sx+=((S.gx||0)+(h.jx||0)-h.sx)*k9;h.sy+=((S.gy||0)+(h.jy||0)-h.sy)*k9;for(const e of['eyL','eyR'])h.B[e].rotation.set(cl(h.sy,-.4,.4)*(h.face?.24:1),cl(h.sx,-.55,.55)*(h.face?.30:1),0);
  if(!m)return;const HS=h.hs||{},M=MOODF[S.mood]||(S.emo===2?MOODF.gat:S.emo===3?MOODF.buon:null)||{},tk=S.talk||0,V=S.vis,gn=S.armed&&GUNS3[S.gun]&&GUNS3[h.gkk]&&!S.fist&&!S.point&&!HS.fist&&!HS.point&&!HS.grip&&!(S.grip>0)?1:0,g=S.fist||S.point||HS.fist||HS.point||gn?0:(S.armed&&S.gun)?1:S.grip===true?1:S.grip||HS.grip||0;const set=(n,v,r=14)=>{const i=EXI[n];F[i]+=(v-F[i])*(1-Math.exp(-dt*r));m[i]=F[i]};

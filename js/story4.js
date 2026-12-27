@@ -22,3 +22,12 @@ Object.assign(META,{
  keo2:[['Vào đây ngồi chơi.','lanh']],
  lia:[['Anh làm rơi đồ kìa.','lanh'],['Cái này lắp lại được không nhỉ?','dua']],
  soi:[['Nồi nước trào rồi. Vặn nhỏ lửa giúp tôi.','dua'],['Đang ngon trớn. Đừng ai gọi điện nhé.','dua']]});
+/* lính: thêm phản ứng; tường tự đổi chỗ, đồ mới */
+Object.assign(BARK,{
+ don:[['Nó hết đạn rồi! Xông lên!','lon'],['Đang thay đạn kìa! Áp vào!','lon']],
+ mau:[['Máu à? Còn ướt.','nghi'],['Có vệt máu. Theo tao.','lanh']],
+ chay:[['Tao đi gọi thêm người!','hoang'],['Một mình tao không xong đâu!','hoang']],
+ xin:[['Khoan! Tôi bỏ súng rồi! Nhà tôi còn mẹ già!','hoang'],['Đừng bắn! Lương có ba đồng một đêm thôi mà!','hoang']],
+ tuongdi:[['Ơ… tường vừa đi à?','ngac'],['Tối qua cửa ở bên này mà?','nghi']]});
+Object.assign(META,{
+ xin:[['Mẹ già thì về mà ăn cơm với mẹ.','lanh'],['Ba đồng? Bên kia trả năm đấy.','dua']]});

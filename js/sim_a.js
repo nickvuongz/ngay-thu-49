@@ -53,7 +53,7 @@ const TH3P=[0,1,2,3,4,5,6,7,4];
 const GUARD=['Sơn','Trung','Phát','Hùng','Lộc','Đạt','Quý','Thắng','Bình','Cường'];
 function load(i,cp){
  const D=LD(i),m=D.map,W=m[0].length,H=m.length;
- G={i,D,th:D.th,p:TH3P[D.th],W,H,t:0,tiles:new Uint8Array(W*H),kind:[],mk:{},dm:{},doors:[],lamps:[],items:[],E:[],cams:[],spots:[],B:[],parts:[],rings:[],tele:[],gas:[],hides:[],water:[],nades:[],trail:[],trT:0,camp:0,cax:0,cay:0,miss:18,sq:{lx:0,ly:0,vx:0,vy:0,t:-99,rt:0,nade:5,pts:[],end:0,call:-99},key:false,power:0,slow:0,shake:0,flash:0,fight:false,won:false,alarm:0,dl:[],thr:[],fly:null,pw:0,frz:0,efg:null,cb:null,th3:D.skin?{...TH3[D.th],...D.skin}:TH3[D.th],st:{kills:0,ko:0,spot:0,time:0,mem:0,alarm:0,hit:0,sh0:0,cam:0,dog:0,tip:0},seen:cp?cp.seen:{},boss:null,gx:cp?.gx};
+ G={i,D,th:D.th,p:TH3P[D.th],W,H,t:0,tiles:new Uint8Array(W*H),kind:[],mk:{},dm:{},doors:[],lamps:[],items:[],E:[],cams:[],spots:[],B:[],parts:[],rings:[],tele:[],gas:[],hides:[],water:[],nades:[],mks:[],trail:[],trT:0,camp:0,cax:0,cay:0,miss:18,sq:{lx:0,ly:0,vx:0,vy:0,t:-99,rt:0,nade:5,pts:[],end:0,call:-99},key:false,power:0,slow:0,shake:0,flash:0,fight:false,won:false,alarm:0,dl:[],thr:[],fly:null,pw:0,frz:0,efg:null,cb:null,th3:D.skin?{...TH3[D.th],...D.skin}:TH3[D.th],st:{kills:0,ko:0,spot:0,time:0,mem:0,alarm:0,hit:0,sh0:0,cam:0,dog:0,tip:0},seen:cp?cp.seen:{},boss:null,gx:cp?.gx};
  let start=[2,2];const near=(x,y)=>{for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]]){const c=(m[y+b]||'')[x+a];if(c===':'||c==='_')return c}return'.'};
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let c=m[y][x],k=y*W+x,t=0,fl=c;const X=x*T+8,Y=y*T+9;
   if(!'.:_'.includes(c))fl=near(x,y);
