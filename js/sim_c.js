@@ -101,7 +101,7 @@ function alarm(c){if(G.cams.includes(c))G.st.cam++;c.cd=5;c.det=0;G.st.spot++;G.
 
 /* --- trùm --- */
 const pickA=(far)=>{const P=G.P;let b=G.acells[0],bs=-1;for(let i=0;i<10;i++){const c=G.acells[rnd(G.acells.length)|0],d=hyp(c[0]-P.x,c[1]-P.y),s=far?d+rnd(40):-Math.abs(d-70)+rnd(30)+500;if(d>30&&s>bs){bs=s;b=c}}return b};
-const tele=(o)=>{G.tele.push({t:0,...o})};
+let tele=(o)=>{G.tele.push({t:0,...o})};
 const inC=(x,y,r)=>hyp(G.P.x-x,(G.P.y-y)*1.15)<r;
 const wait=(b,s,n='walk')=>{b.act=n;b.tm=s};
 const ringB=(b,n,v,o=0,c)=>{for(let i=0;i<n;i++)foeShoot(b,o+i/n*6.2832,v,{c:c||'#ffd06a',r:2,life:3})};
@@ -135,7 +135,7 @@ const BOSS={
   if(b.act==='walk'){if(d>70)go(b,P.x,P.y,46,dt);if(b.tm<=0){const r=rnd();b.n=0;if(r<.34){b.act='fish';b.tm=.3}else if(r<.68){b.act='ice';b.tm=.1}else{b.ca=a;b.act='aim';tele({k:'line',x:b.x,y:b.y,a,w:10,r:200,d:.6,f(){b.act='slide';b.tm=.95;AU.sfx('roll')}})}}}
   else if(b.act==='fish'){if(b.tm<=0){b.tm=.42;const k=h<.5?3:2;for(let i=-k;i<=k;i++)foeShoot(b,a+i*.19+rnd(-.04,.04),118,{c:'#a8e0ff',r:3,life:2});AU.sfx('roll');if(++b.n>=(h<.5?4:3))wait(b,1)}}
   else if(b.act==='ice'){if(b.tm<=0){b.tm=.34;const x=P.x+P.vx*.35+rnd(-14,14),y=P.y+P.vy*.35+rnd(-10,10);tele({k:'circ',x,y,r:20,d:.78,f(){AU.sfx('glass');FX('boom',x,y,{r:.8});G.shake=.14;if(inC(x,y,20))hurt(1,'thùng đá')}});if(++b.n>=(h<.5?7:5))wait(b,1.2)}}
-  else if(b.act==='slide'){b.mv=.1;const q=mv(b,Math.cos(b.ca)*250*dt,Math.sin(b.ca)*250*dt);FX('dust',b.x,b.y);if(hyp(P.x-b.x,P.y-b.y)<15)hurt(1,'bị húc');if(q){if(h<.5&&b.n<1){b.n++;b.ca=a;b.tm=.8;AU.sfx('thud')}else{G.shake=.24;AU.sfx('boom');b.stun=1.1;wait(b,.5)}}else if(b.tm<=0)wait(b,.8)}}},
+  else if(b.act==='slide'){b.mv=.1;const q=mv(b,Math.cos(b.ca)*250*dt,Math.sin(b.ca)*250*dt);FX('dust',b.x,b.y);if(hyp(P.x-b.x,P.y-b.y)<15)hurt(1,'bị húc');if(q){if(h<.5&&b.n<1){/* bật tường rồi húc lần nữa: cũng phải báo */b.n++;b.ca=a;b.act='aim';AU.sfx('thud');G.shake=Math.max(G.shake,.14);tele({k:'line',x:b.x,y:b.y,a,w:10,r:200,d:.52,f(){b.act='slide';b.tm=.8;AU.sfx('roll')}})}else{G.shake=.24;AU.sfx('boom');b.stun=1.1;wait(b,.5)}}else if(b.tm<=0)wait(b,.8)}}},
  dau:{hp:42,up(b,dt,d,a,h){const P=G.P;b.tm-=dt;turn(b,a,dt,8);
   for(const[k,v]of[['s1',.7],['s2',.35]])if(h<v&&!b.once[k]){b.once[k]=1;bubble(b,0);for(let i=0;i<2;i++)spawn(i&&k==='s2'?'shot':'gun',pickA(1))}
   if(b.act==='walk'){const s=b.sd||1;if(d<70)mv(b,-Math.cos(a)*50*dt,-Math.sin(a)*50*dt);if(mv(b,-Math.sin(a)*40*dt*s,Math.cos(a)*40*dt*s))b.sd=-s;b.mv=.1;if(b.tm<=0){const r=rnd();b.n=0;b.sd=rnd()<.5?1:-1;if(r<.4){b.act='stamp';b.tm=.1;if(rnd()<.4)bubble(b,1)}else if(r<.75){b.act='paper';b.tm=.25}else{b.act='file';b.tm=.2}}}

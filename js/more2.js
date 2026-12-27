@@ -87,7 +87,7 @@ function moreView(dt){const W=W3,P=G.P,t=G.t;if(!W.mg){W.mg={};for(const k in GN
  // súng rơi khỏi tay lính
  for(const e of G.E){const h=W.hs.get(e);if(!h||h.dog)continue;const d=e.dis>0&&act(e);if(d&&!h.ngn){h.ngn=1;h.setGun(null)}else if(!d&&h.ngn&&act(e)){h.ngn=0;addGun(e,h)}if(h.ngn)h.S.armed=0;if(e.key&&(e.kp=(e.kp||0)-dt)<0){e.kp=.09;W.pa.add(e.x/T-Math.cos(e.a)*.16+rr(.05),.95+rr(.05),e.y/T-Math.sin(e.a)*.16+rr(.05),0,.35,0,.55,'#ffd36b',.09,{fl:1})}}
  // mốc phải tới
- let g=null;if(XM){const M=G.mk;if(XM===MODES.len)g=XM.ph===1?M.Z:XM.ph===2?M.X:null;else if(XM===MODES.quet)g=XM.left===0?M.X:null;else if(XM===MODES.tra)g=XM.ph?M.X:null;else if(XM===MODES.ks)g=XM.op?M.Z:null}G.way=g;W.ba=lp(W.ba||0,g?1:0,.08);W.bc.visible=W.bd.visible=W.ba>.02;W.bc.material.uniforms.a.value=W.ba;W.bd.material.opacity=.7*W.ba;if(g){W.bc.position.set(g[0]/T,0,g[1]/T);W.bd.position.set(g[0]/T,.04,g[1]/T);W.bd.scale.set(3.2,1,2.8)}
+ let g=null;if(XM){const M=G.mk;if(XM===MODES.len)g=XM.ph===1?M.Z:XM.ph===2?M.X:null;else if(XM===MODES.quet)g=XM.left===0?M.X:null;else if(XM===MODES.tra)g=XM.ph?M.X:null;else if(XM===MODES.ks)g=XM.op?M.Z:null;else if(XM.dich)g=XM.dich()}G.way=XM&&XM.dich?null:g;W.ba=lp(W.ba||0,g?1:0,.08);W.bc.visible=W.bd.visible=W.ba>.02;W.bc.material.uniforms.a.value=W.ba;W.bd.material.opacity=.7*W.ba;if(g){W.bc.position.set(g[0]/T,0,g[1]/T);W.bd.position.set(g[0]/T,.04,g[1]/T);W.bd.scale.set(3.2,1,2.8)}
  // nín thở: bụi đứng im quanh Lam
  if(G.frz>0&&Math.random()<.6)W.pa.add(P.x/T+rr(3),.3+Math.random()*1.8,P.y/T+rr(3),0,.02,0,.9,'#bfe0ff',.05,{fl:1})}
 /* mũi tên chỉ hướng khi đích nằm ngoài màn hình; thanh liên hoàn; nút phép */
