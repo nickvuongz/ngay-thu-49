@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ngày thứ 49</title>
-<meta name="claude:search" content="Game 3D bắn súng góc nhìn từ trên xuống, có lén lút và cốt truyện báo thù, phụ đề tiếng Việt, phim cắt cảnh lồng tiếng Anh, dành cho người lớn. Người chơi điều khiển Lam qua chín đêm ở Cảng Vọng, né lính gác biết phối hợp, hạ tám trùm, chọn một trong ba kết thúc. Có kết liễu bằng đồ vật trong màn, giấu xác, trốn vào tủ, hơn sáu mươi đòn để sưu tầm, máu cách điệu kiểu sơn mài chỉnh được mức. Ngoài cốt truyện có khách sạn nhiều tầng đổi mỗi lần chơi, đấu tám trùm liên tiếp, thử thách mỗi ngày, xem lại như phim, cây kỹ năng, chụp ảnh, thành tích, căn cứ đổi ngoại hình và trang phục. Chơi bằng cảm ứng hoặc bàn phím. Top-down stealth shooter, revenge game, environmental kills, boss rush, roguelike, replay, 3D, cinematic.">
+<meta name="claude:search" content="Game 3D bắn súng góc nhìn từ trên xuống, có lén lút và cốt truyện báo thù, phụ đề tiếng Việt, phim cắt cảnh lồng tiếng Anh, dành cho người lớn. Người chơi điều khiển Lam qua chín đêm ở Cảng Vọng, né lính gác biết phối hợp, hạ tám trùm, chọn một trong ba kết thúc. Có kết liễu bằng đồ vật trong màn, giấu xác, trốn vào tủ, hơn tám mươi đòn để sưu tầm, bẫy bắn từ xa, lối chơi sát thủ thầm lặng với cải trang, bỏ thuốc vào trà, dàn cảnh tai nạn, hợp đồng và chấm sao, máu cách điệu kiểu sơn mài chỉnh được mức. Mỗi đêm có thêm khu sau dựng lại theo từng lần chơi, tường tự dời chỗ. Ngoài cốt truyện có khách sạn nhiều tầng đổi mỗi lần chơi, đấu tám trùm liên tiếp, thử thách mỗi ngày, xem lại như phim, cây kỹ năng, chụp ảnh, thành tích, căn cứ đổi ngoại hình và trang phục. Chơi bằng cảm ứng hoặc bàn phím. Top-down stealth shooter, revenge game, environmental kills, boss rush, roguelike, replay, 3D, cinematic.">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,7 +35,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vang);outline-o
 #load.off{opacity:0;pointer-events:none}
 #load b{font:900 64px/1 var(--fd);color:var(--son)}
 #load i{display:block;width:min(240px,60vw);height:4px;background:#3a1c1a}#load u{display:block;height:100%;width:8%;background:var(--vang);transition:width .3s}
+#chi{position:absolute;left:0;top:0;width:40px;height:40px;opacity:0;pointer-events:none;transition:opacity .35s;filter:drop-shadow(0 2px 3px #000a)}#chi.on{opacity:.95}#chi svg{display:block}#chi b{position:absolute;left:50%;top:40px;transform:translateX(-50%);font:600 13px/1 var(--fb,inherit);color:#ffe2b0;text-shadow:0 1px 3px #000,0 0 2px #000;white-space:nowrap}#chi.in svg{width:26px;height:26px;margin:7px}
+.hdg{margin:10px 0;padding:10px 12px;background:#2a1517;color:#f0e2c8}.hdg .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}.hdg .hd b{font:800 24px/1 var(--fd);color:#ffc46a}.hdg .hd span{letter-spacing:.08em;color:#ffc46a;font-size:18px}.hdg p{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:6px;margin:0;padding:4px 0;font-size:14px;line-height:1.35;color:#b8a48a}.hdg p.on{color:#f0e2c8}.hdg p i{font-style:normal;color:#8fe0a0}.hdg p b{font-weight:600;margin-right:4px}.hdg em{font-style:normal;color:#ffc46a}.hdg small{display:block;margin-top:6px;font-size:13px;color:#b8a48a}
 #load p{color:var(--mo)}
+#load.lift{background:none;opacity:1}#load.lift b,#load.lift i{visibility:hidden}#load.lift::before,#load.lift::after{content:'';position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(90deg,#0000 88%,#0007),repeating-linear-gradient(90deg,#8a6a34 0 3px,#a5834a 3px 46px,#6d5228 46px 48px);transition:transform .62s cubic-bezier(.6,0,.2,1);animation:lfin .22s ease-out}#load.lift::before{left:0;border-right:2px solid #2a1c0c}#load.lift::after{right:0;border-left:2px solid #2a1c0c;transform:none;animation-name:lfin2}#load.lift.off::before{transform:translateX(-101%)}#load.lift.off::after{transform:translateX(101%)}#load.lift p{z-index:1;background:#140c06;color:#ffb347;font:900 34px/1 var(--fd);padding:14px 22px 12px;border:3px solid #4a3618;transition:opacity .2s}#load.lift.off p{opacity:0}@keyframes lfin{from{transform:translateX(-101%)}}@keyframes lfin2{from{transform:translateX(101%)}}.its.two{gap:12px;margin:14px 0}
 </style>
 <style>
 #gate{background:var(--then);z-index:10;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
@@ -182,7 +185,7 @@ body.mv #hint,body.mv #toast,body.mv #tip,body.mv .toast{opacity:0!important;tra
 .tag{display:inline-block;padding:3px 10px 4px;background:var(--son2);color:#fff3dc;font-weight:600;font-size:14px}
 .rl{margin:0 0 4px;padding:0;list-style:none}.rl li{padding:7px 0;border-bottom:1.5px solid #d3bd8d}.rl li:last-child{border:0}
 .card .btn small{display:block;margin-top:3px;font:500 14px/1.25 "Be Vietnam Pro",sans-serif;opacity:.82}
-.pk{display:grid;gap:3px;width:100%;padding:12px 14px;text-align:left;background:#e8d8b2;border:2px solid transparent}.pk b{font:800 23px/1.05 var(--fd);color:var(--son2)}.pk span{font-size:15px;line-height:1.35}.pk i{font-style:normal;font-size:14px;line-height:1.35;color:#7a4a3a}.pk i::before{content:"Đổi lại: ";font-weight:600}.pk.on{border-color:var(--son);background:#f0d58a}.mm{font-size:14.5px;color:#6a4a3a;margin-top:10px}
+.pk{display:grid;gap:3px;width:100%;padding:12px 14px;text-align:left;background:#e8d8b2;border:2px solid transparent}.pk b{font:800 23px/1.05 var(--fd);color:var(--son2)}.pk span{font-size:15px;line-height:1.35}.pk i{font-style:normal;font-size:14px;line-height:1.35;color:#7a4a3a}.pk i::before{content:"Đổi lại: ";font-weight:600}.two .pk i::before{content:"Thưởng: "}.pk.on{border-color:var(--son);background:#f0d58a}.mm{font-size:14.5px;color:#6a4a3a;margin-top:10px}
 .nl{display:grid;gap:6px}.nl button{display:flex;justify-content:space-between;gap:10px;min-height:44px;padding:8px 12px;background:#e8d8b2;text-align:left;font-weight:500;align-items:center}.nl button[disabled]{color:#a08a70;background:#ecdfc0;cursor:default}.nl small{color:var(--son);font-weight:600;white-space:nowrap}.card h3{font:800 23px/1.2 var(--fd);color:var(--son2);margin:16px 0 6px}
 .names{font-family:"Patrick Hand","Be Vietnam Pro",cursive!important;font-weight:400!important}
 </style>
@@ -282,9 +285,9 @@ body.mv #hint,body.mv #toast,body.mv #tip,body.mv .toast{opacity:0!important;tra
 <script src="js/more2.js"></script>
 <script src="js/more3.js"></script>
 <script src="js/moves3.js"></script>
-<script src="js/env.js"></script><script src="js/base.js"></script>
+<script src="js/env.js"></script><script src="js/env2.js"></script><script src="js/chem.js"></script><script src="js/base.js"></script>
 <script src="js/main.js"></script><script src="js/skill.js"></script><script src="js/rush.js"></script><script src="js/replay.js"></script><script src="js/photo.js"></script><script src="js/ach.js"></script>
-<script src="js/style.js"></script>
+<script src="js/style.js"></script><script src="js/xoay.js"></script><script src="js/xoay2.js"></script><script src="js/hitman.js"></script><script src="js/bien.js"></script><script src="js/huong.js"></script>
 <script>startUp()</script>
 </body>
 </html>

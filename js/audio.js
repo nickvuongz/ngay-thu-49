@@ -85,7 +85,13 @@ const AU={c:null,on:true,song:null,want:'',step:0,next:0,
    case'enemy':{const p=.86+Math.random()*.12;this.noise(t,.018,.34*v,4600*p,{ty:'highpass'});this.noise(t,.14,.46*v,2700*p,{to:300});this.osc(165*p,t,.12,.34*v,{w:'sine',to:46});this.noise(t+.03,.4,.07*v,700,{to:160});break}
    case'hit':{const p=.9+Math.random()*.2;this.noise(t,.05,.42*v,1500*p,{to:380,ty:'bandpass'});this.osc(170*p,t,.09,.30*v,{w:'sine',to:58});this.noise(t+.012,.12,.24*v,620*p,{to:240});this.noise(t+.05,.07,.12*v,2400,{to:900,ty:'bandpass'});break}
    /* máu me: rạch, giẫm, phun */
-   case'nang':this.osc(62,t,.34,.85*v,{w:'sine',to:28});this.osc(118,t,.09,.40*v,{w:'triangle',to:40});this.noise(t,.03,.30*v,900,{to:200});this.noise(t+.02,.30,.20*v,240,{to:90});break;
+   case'dich':/* tường đá trượt */this.noise(t,1.5*v,.55,260,{to:120});this.noise(t+.02,1.4*v,.16,900,{to:420,ty:'bandpass'});this.osc(41,t,1.5*v,.5,{w:'sine',a:.2,to:36});for(let i=0;i<9;i++)this.noise(t+i*.15*v+Math.random()*.05,.05,.16,700+Math.random()*900,{ty:'bandpass'});this.osc(52,t+1.42*v,.22,.7,{w:'sine',to:30});break;
+    case'ep':this.noise(t,.75,.26*v,520,{to:1500,ty:'bandpass'});this.osc(70,t,.8,.22*v,{w:'sawtooth',a:.1,to:128});this.osc(141,t+.05,.7,.07*v,{w:'square',a:.15,to:190});this.noise(t+.72,.16,.24*v,5200,{ty:'bandpass'});break;
+    case'hoi':this.noise(t,.55*v,.22*v,5200,{ty:'bandpass',to:3800});break;
+    case'ting':this.osc(1318,t,.9,.20*v,{w:'sine'});this.osc(2637,t,.4,.06*v,{w:'sine'});this.osc(1046,t+.22,1.0,.18*v,{w:'sine'});break;
+    case'dan':for(const[f,g]of[[98,.30],[104,.24],[139,.20],[147,.2],[220,.13],[233,.13],[311,.09],[554,.06]]){this.osc(f*(1+(Math.random()-.5)*.01),t+Math.random()*.012,1.5,g*v*.7,{w:'triangle'});this.osc(f*2,t,.5,g*v*.14,{w:'sine'})}this.noise(t,.05,.34*v,700);this.osc(60,t,.14,.4*v,{w:'sine',to:40});break;
+    case'gat':this.noise(t,.03,.35*v,2600,{ty:'bandpass'});this.osc(420,t,.05,.14*v,{w:'square',to:180});this.osc(90,t+.05,.12,.4*v,{w:'sine',to:50});break;
+    case'nang':this.osc(62,t,.34,.85*v,{w:'sine',to:28});this.osc(118,t,.09,.40*v,{w:'triangle',to:40});this.noise(t,.03,.30*v,900,{to:200});this.noise(t+.02,.30,.20*v,240,{to:90});break;
    case'chat':this.noise(t,.05,.50*v,3800,{to:900,ty:'bandpass'});this.osc(150,t,.13,.55*v,{w:'sine',to:42});for(let i=0;i<4;i++)this.noise(t+.006+i*.012,.02,(.34-.06*i)*v,1700+Math.random()*2200,{ty:'bandpass'});this.noise(t+.05,.24,.34*v,620,{to:180});break;
    case'manh':{const f=1500+Math.random()*1800;this.osc(f,t,.05,.07*v,{w:'triangle',to:f*.8});this.noise(t,.02,.10*v,4200,{ty:'bandpass'});break}
    case'dien':for(let i=0;i<9;i++){const z=t+i*.045+Math.random()*.03;this.noise(z,.03,(.34-.02*i)*v,2600+Math.random()*4200,{ty:'bandpass'})}this.osc(100,t,.62,.22*v,{w:'sawtooth',to:92});this.osc(50,t,.7,.26*v,{w:'square',to:47});break;

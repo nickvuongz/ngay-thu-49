@@ -32,7 +32,7 @@ const blood=(x,y,n=1,a,self)=>FX('blood',x,y,{n,a,self});
 const part2=(x,y,c,n,s=50)=>FX('spark',x,y,{c,n,s});
 function solid(x,y,who){const t=tileAt(x,y);if(t===WL||t===WA||t===CR||t===LO||t===TR||t===8)return true;
  const d=G.dm[id(x,y)];if(!d)return false;
- if(d.k==='lock')return true;if(d.k==='gate')return who!=='p'||(G.fight&&!G.won);return false}
+ if(d.k==='lock'||d.k==='khu')return true;if(d.k==='gate')return who!=='p'||(G.fight&&!G.won);return false}
 function opq(x,y){const t=tileAt(x,y);if(t===WL||t===CR||t===TR)return true;const d=G.dm[id(x,y)];return!!d&&d.o<.5}
 let hx=0,hy=0;
 function ray(x0,y0,dx,dy,max,low=0){let tx=Math.floor(x0/T),ty=Math.floor(y0/T);const sx=dx>0?1:-1,sy=dy>0?1:-1,ax=Math.abs(dx)<1e-9?1e9:T/Math.abs(dx),ay=Math.abs(dy)<1e-9?1e9:T/Math.abs(dy);
@@ -44,8 +44,8 @@ function mv(o,dx,dy){let hit=0;const n=Math.max(1,Math.ceil(Math.max(Math.abs(dx
  for(let i=0;i<n;i++){if(!bad(o,o.x+dx,o.y))o.x+=dx;else hit|=1;if(!bad(o,o.x,o.y+dy))o.y+=dy;else hit|=2}return hit}
 function clear(o,x1,y1){const d=hyp(x1-o.x,y1-o.y),n=Math.ceil(d/5);for(let i=1;i<=n;i++)if(bad(o,o.x+(x1-o.x)*i/n,o.y+(y1-o.y)*i/n))return false;return true}
 function bfs(x0,y0,x1,y1,who='e'){const W=G.W,H=G.H,s=id(x0/T|0,y0/T|0),pv=new Int32Array(W*H).fill(-1);let gx=clamp(x1/T|0,0,W-1),gy=clamp(y1/T|0,0,H-1);
- if(solid(gx,gy,who)){let b=0;for(const[a,c]of[[0,1],[1,0],[0,-1],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1]])if(!b&&!solid(gx+a,gy+c,who)){gx+=a;gy+=c;b=1}if(!b)return null}
- const e=id(gx,gy),q=[s];pv[s]=s;for(let h=0;h<q.length;h++){const c=q[h];if(c===e)break;const x=c%W,y=c/W|0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=(y+b)*W+x+a;if(pv[n]<0&&!solid(x+a,y+b,who)){pv[n]=c;q.push(n)}}}
+ /* đích nằm trong tường hay đồ vật: lấy ô kề bên nào tới được */let near=null;if(solid(gx,gy,who)){near=new Set();for(const[a,c]of[[0,1],[1,0],[0,-1],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1]])if(!solid(gx+a,gy+c,who))near.add(id(gx+a,gy+c));if(!near.size)return null}
+ let e=id(gx,gy);const q=[s];pv[s]=s;for(let h=0;h<q.length;h++){const c=q[h];if(near?near.has(c):c===e){e=c;break}const x=c%W,y=c/W|0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=(y+b)*W+x+a;if(pv[n]<0&&!solid(x+a,y+b,who)){pv[n]=c;q.push(n)}}}
  if(pv[e]<0)return null;const r=[];for(let c=e;c!==s;c=pv[c])r.push([(c%W)*T+8,(c/W|0)*T+9]);return r.reverse()}
 
 /* họ đồ đạc của từng bối cảnh */
@@ -61,8 +61,8 @@ function load(i,cp){
   else if('+/>'.includes(c)){const d={x,y,k:c==='+'?'n':c==='/'?'lock':'gate',o:0,v:m[y][x-1]==='#'||m[y][x+1]==='#'||'+>'.includes(m[y][x+1])||'+>'.includes(m[y][x-1])?0:1};if((m[y-1]||'')[x]==='#'&&(m[y+1]||'')[x]==='#')d.v=1;G.dm[k]=d;G.doors.push(d)}
   else if(c==='*')G.lamps.push({x:X,y:Y,on:1,fl:rnd(9)});
   else if(c==='&')G.items.push({k:'key',x:X,y:Y});else if(c==='$')G.items.push({k:'ammo',x:X,y:Y});else if(c==='!')G.items.push({k:'heal',x:X,y:Y});else if(c==='?')G.items.push({k:'mem',x:X,y:Y});
-  else if(c==='@')start=[X,Y];else if(/[a-zA-Z0-9]/.test(c))G.mk[c]=[X,Y];
-  G.tiles[k]=t;G.kind[k]=fl===':'?'carpet':fl==='_'?'track':(D.mode?0:D.th===0&&y>=26||D.th===5&&y>=28||D.th===8&&y<8)?'shop':''}
+  else if(c==='@')start=[X,Y];else if(/[a-zA-Z0-9]/.test(c)||c>='\uE000')G.mk[c]=[X,Y];
+  G.tiles[k]=t;G.kind[k]=fl===':'?'carpet':fl==='_'?'track':(D.mode||x>=(D.W0||1e9)||y>=(D.H0||1e9)?0:D.th===0&&y>=26||D.th===5&&y>=28||D.th===8&&y<8)?'shop':''}
  // đấu trường: loang từ vị trí trùm
  const Z=G.mk.Z,ar=G.arena=new Uint8Array(W*H),q=[(Z[1]/T|0)*W+(Z[0]/T|0)];ar[q[0]]=1;while(q.length){const c=q.pop();for(const n of[c+1,c-1,c+W,c-W]){const t=G.tiles[n];if(n<0||n>=W*H||ar[n]||G.dm[n]||t===WL||t===TR||t===WA)continue;ar[n]=1;q.push(n)}}
  if(D.th===4&&!D.mode)for(let k=0;k<W*H;k++)if(ar[k])G.kind[k]='shop';
@@ -78,7 +78,7 @@ function load(i,cp){
  for(const[x,y]of D.fires||[])G.gas.push({x:x*T+8,y:y*T+9,r:15,t:1,d:1e9,fire:1,st:1});
  if(D.npc){const q=G.mk[D.npc[1]];G.npc={npc:1,t:D.npc[0],x:q[0],y:q[1],a:D.npc[2]*Math.PI/180,hx:q[0],hy:q[1],civ:1,sn:0,s:'idle',bt:0,det:0,anim:0,mv:0,fl:0,act:null,vis:1}}
  if(cp){P.x=cp.x;P.y=cp.y;P.hp=Math.min(P.max,Math.max(cp.hp,SV.diff?6:3));P.am=JSON.parse(cp.am);P.am.pistol[1]=Math.max(P.am.pistol[1],16);P.coin=Math.max(2,cp.coin);G.key=cp.key;G.st={...cp.st};
-  G.items=G.items.filter(o=>!cp.took.includes(o.x+','+o.y));G.took=[...cp.took];cp.foes.forEach((f,k)=>{if(f){const e=G.E[k];e.s=f[0];e.x=f[1];e.y=f[2];e.found=f[3];e.kt=9}});
+  G.items=G.items.filter(o=>!cp.took.includes(o.x+','+o.y));G.took=[...cp.took];cp.foes.forEach((f,k)=>{if(f){const e=G.E[k];if(!e)return;e.s=f[0];e.x=f[1];e.y=f[2];e.found=f[3];e.kt=9}});
   G.doors.forEach((d,k)=>{if(cp.dr[k])d.k=cp.dr[k]});G.lamps.forEach((l,k)=>{l.on=cp.lp[k]});G.cams.forEach((c,k)=>{c.on=cp.cm[k]})}
  else G.took=[];
  (D.npos||[]).forEach(([x,y],n)=>{const o={k:'note',n,x:x*T+8,y:y*T+9};if(!G.took.includes(o.x+','+o.y))G.items.push(o)});

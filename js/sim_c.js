@@ -58,9 +58,9 @@ function player(dt){const P=G.P,m=Math.min(1,hyp(IN.x,IN.y)),ox=P.x,oy=P.y;P.rc=
  const W0=GUN[P.gun],R2=W0?Math.min(W0.r2,215):0;
  if(TOUCH){const man=IN.fire&&IN.drag>14,fa=man?IN.da:P.fa??P.a;let b=null,bs=1e9;for(const e of G.E){if(!act(e)||(e.boss&&(!e.fighting||e.vis<.5)))continue;const d=hyp(e.x-P.x,e.y-P.y);if(d>R2)continue;const q=Math.abs(ang(fa,Math.atan2(e.y-P.y,e.x-P.x)));if(man&&q>.20+.16*(1-d/R2)+Math.min(.25,7/Math.max(d,8)))continue;if(!los(P.x,P.y,e.x,e.y))continue;const s=man?q*120+d*.2:d+q*26-(e.s==='combat'?50:0)-(e===P.lt?14:0);if(s<bs){bs=s;b=e}}
    if(!b&&!G.fight&&W0&&!man){bs=96;for(const o of[...G.cams,...G.lamps]){if(!o.on||G.power>0)continue;const d=hyp(o.x-P.x,o.y-P.y)*(1+Math.abs(ang(P.fa??P.a,Math.atan2(o.y-P.y,o.x-P.x)))*.3);if(d<bs&&los(P.x,P.y,o.x,o.y)){bs=d;b=o}}}
-   P.tgt=P.lt=b;if(man)P.a=IN.da;if(IN.fire&&b)P.a=Math.atan2(b.y-P.y,b.x-P.x)}
+   if(b&&!b.boss&&(b.s==='combat'||man)){const o=tpTot(b);if(o){P.lt=b;b=o}}P.tgt=b;if(!b||!b.tp)P.lt=b;if(man)P.a=IN.da;if(IN.fire&&b)P.a=Math.atan2(b.y-P.y,b.x-P.x)}
  else{const wx=IN.wx,wy=IN.wy;P.a=Math.atan2(wy-P.y,wx-P.x);let b=null,bs=30;if(typeof project==='function'&&W3&&W0)for(const e of G.E){if(!act(e)||(e.boss&&(!e.fighting||e.vis<.5)))continue;const p=project(e.x/T,.15,e.y/T),x0=p[0],y0=p[1],q=project(e.x/T,1.7,e.y/T),k=clamp(((MX-x0)*(q[0]-x0)+(MY-y0)*(q[1]-y0))/Math.max(1,(q[0]-x0)**2+(q[1]-y0)**2),0,1),d=hyp(MX-x0-(q[0]-x0)*k,MY-y0-(q[1]-y0)*k);if(d<bs&&los(P.x,P.y,e.x,e.y)){bs=d;b=e}}
-  if(b){P.tgt=b;P.a=Math.atan2(b.y-P.y,b.x-P.x)}else for(const o of G.lamps)if(o.on&&(hyp(o.x-IN.lx,o.y-IN.ly)<10||hyp(o.x-wx,o.y-wy)<7)&&los(P.x,P.y,o.x,o.y)){P.tgt=o;P.a=Math.atan2(o.y-P.y,o.x-P.x)}}
+  if(b){P.tgt=b;P.a=Math.atan2(b.y-P.y,b.x-P.x)}else for(const o of[...(G.tp||[]),...G.lamps])if(o.on&&(o.tp&&typeof project==='function'&&W3&&(p=>hyp(MX-p[0],MY-p[1])<34)(project(o.x/T,o.h,o.y/T))||hyp(o.x-IN.lx,o.y-IN.ly)<10||hyp(o.x-wx,o.y-wy)<7)&&los(P.x,P.y,o.x,o.y)){P.tgt=o;P.a=Math.atan2(o.y-P.y,o.x-P.x)}}
  if(IN.fire)shoot();P.vx=(P.x-ox)/dt;P.vy=(P.y-oy)/dt;G.trT-=dt;if(G.trT<0&&P.mv){G.trT=.35;G.trail.push({x:P.x,y:P.y,t:G.t});if(G.trail.length>40)G.trail.shift()}
  // ẩn hay lộ
  const tx=P.x/T|0,ty=P.y/T|0;P.hid=P.sneak&&!P.roll&&tileAt(tx,ty)===HI&&!(P.ex>0);P.lit=lightAt(P.x,P.y)>.2||P.ex>0;
@@ -73,6 +73,7 @@ function player(dt){const P=G.P,m=Math.min(1,hyp(IN.x,IN.y)),ox=P.x,oy=P.y;P.rc=
   if(o.k==='heal'){if(PK.mau){if(!(G.bmT>G.t)){G.bmT=G.t+4;toast('Lá bùa Máu gọi máu chê bánh mì.',1.6)}return true}if(P.hp>=P.max)return true;P.hp=Math.min(P.max,P.hp+2);AU.sfx('pick');FX('heal',P.x,P.y);toast('Bánh mì. Thêm hai nén nhang.',1.6)}
   if(o.k==='ammo'){const n=o.sm?.5:1;const dn=PK.dan||1;W.pistol[1]=Math.min(48*dn,W.pistol[1]+(o.sm?6:14)*dn);if(P.guns.includes('shotgun'))W.shotgun[1]=Math.min(24,W.shotgun[1]+(o.sm?1:5)*dn);if(P.guns.includes('smg'))W.smg[1]=Math.min(130,W.smg[1]+(o.sm?8:30)*dn);AU.sfx('pick');if(!o.sm)toast('Nhặt được đạn',1)}
   if(!o.sm)G.took.push(o.x+','+o.y);
+  if(o.k==='the'||o.k==='so')return nhatKhu(o);
   if(o.k==='key'){G.key=true;AU.sfx('key');checkpoint();toast('Đã lấy '+G.D.key,2)}
   if(o.k==='note'){const k=G.i+'_'+o.n;SV.notes[k]=1;save();AU.sfx('page');readNote(G.i,o.n,1)}
   if(o.k==='mem'){G.st.mem=1;SV.mem[G.D.m]=1;save();AU.sfx('mem');memScene()}

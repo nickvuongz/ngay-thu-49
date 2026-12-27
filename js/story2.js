@@ -83,5 +83,5 @@ dau:['Viên đầu tiên','Viên đầu mỗi băng đạn mạnh gấp ba','Bă
 cho:['Bạn của chó','Chó không cắn, không sủa','Áo đầy lông: lính ngửi thấy nhanh hơn chút']};
 /* phép: mỗi tầng dùng một lần */
 const PHEP={ngung:['Nín thở','Mọi thứ gần như đứng lại trong bốn giây','ngưng'],den:['Tắt đèn','Cả tầng tối đen trong mười giây','tối'],giay:['Người giấy','Đốt một hình nhân, lính kéo nhau tới xem','giấy']};
-const ALLV2=()=>[...FT.call.flat(),...FT.letan,FT.cup,FT.giu];
+const ALLV2=()=>[...FT.call.flat(),...FT.letan,FT.cup,FT.giu,...(FT.nhip||[]).flatMap(o=>o?Object.values(o).flat():[])];
 if(typeof module!=='undefined'&&module.exports)Object.assign(module.exports,{ALLV2,BUA,PHEP});

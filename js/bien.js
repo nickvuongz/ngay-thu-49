@@ -1,0 +1,20 @@
+/* ===== ĐỒ BIỂN: bộ bí mật thứ hai =====  đồ bơi hai mảnh cổ yếm, khăn rằn quấn hông. Mở: cho bảy người xuống nước, hoặc gõ tiếp vào mặt trăng */
+SKD.pareo={pans:[[.86,7.1432,24]],nt:8,long:.63,flr:.030,y0:-.062,off:.0036,off2:.012,rip:[.010,9],soft:.40,bend:.07,dr:1.9,g:7.8,wd:1.2,ring:1,slit:.18,tie:.18,nar:.42};
+OUTFIT.bien={hid:1,sea:1,n:'Bikini khăn rằn',d:'Đồ bơi hai mảnh, quấn thêm cái khăn. Nhẹ người nên chạy nhanh hơn. Giấu súng ở đâu thì đừng hỏi.',cost:0,perk:{run:1.14,step:.8},c1:'#b3241c',c2:'#1f2a30',g:.26,skirt:'pareo',bareArm:1,tank:1,scoop:1,open:1,noleg:1,brief:'#b3241c',brL:.150,brT:.055,eo:1,sandal:1,foot:1,hem:.03,loose:.0,halter:1,shoe:'#2a1a12',
+ paint(x,R,b,L){R('torso',(w,h)=>{const c=L.c1,hi=mixc(c,'#ffffff',.16),dk=mixc(c,'#000000',.30);x.clearRect(0,0,w,h);x.fillStyle=c;
+  /* thân trước: cổ yếm, che trọn ngực, chân áo là một bản to */
+  x.beginPath();x.moveTo(0,h*.455);x.lineTo(w*.17,h*.445);x.bezierCurveTo(w*.215,h*.43,w*.245,h*.345,w*.305,h*.275);x.quadraticCurveTo(w*.352,h*.215,w*.378,h*.12);x.quadraticCurveTo(w*.395,h*.05,w*.412,-2);x.lineTo(w*.462,-2);x.bezierCurveTo(w*.456,h*.12,w*.462,h*.245,w*.5,h*.300);x.bezierCurveTo(w*.538,h*.245,w*.544,h*.12,w*.538,-2);x.lineTo(w*.588,-2);x.quadraticCurveTo(w*.605,h*.05,w*.622,h*.12);x.quadraticCurveTo(w*.648,h*.215,w*.695,h*.275);x.bezierCurveTo(w*.755,h*.345,w*.785,h*.43,w*.83,h*.445);x.lineTo(w,h*.455);x.lineTo(w,h*.530);x.lineTo(0,h*.530);x.fill();
+  x.globalCompositeOperation='source-atop';folds(x,w,h*.6,22,.09,3);x.fillStyle=dk;x.fillRect(0,h*.488,w,h*.006);x.fillStyle='#e0b25a';x.fillRect(0,h*.520,w,h*.011);
+  x.lineWidth=5;x.strokeStyle='#e0b25a';x.beginPath();x.moveTo(w*.462,-2);x.bezierCurveTo(w*.456,h*.12,w*.462,h*.245,w*.5,h*.300);x.bezierCurveTo(w*.538,h*.245,w*.544,h*.12,w*.538,-2);x.stroke();x.beginPath();x.moveTo(0,h*.455);x.lineTo(w*.17,h*.445);x.bezierCurveTo(w*.215,h*.43,w*.245,h*.345,w*.305,h*.275);x.quadraticCurveTo(w*.352,h*.215,w*.378,h*.12);x.quadraticCurveTo(w*.395,h*.05,w*.412,-2);x.moveTo(w,h*.455);x.lineTo(w*.83,h*.445);x.bezierCurveTo(w*.785,h*.43,w*.755,h*.345,w*.695,h*.275);x.quadraticCurveTo(w*.648,h*.215,w*.622,h*.12);x.quadraticCurveTo(w*.605,h*.05,w*.588,-2);x.stroke();
+  for(const[u,v,r]of[[.355,.36,15],[.64,.40,18],[.30,.45,12],[.715,.335,11],[.44,.43,12],[.10,.49,12],[.90,.49,12]])bloom(x,w*u,h*v,r,'#f2dfb0',mixc(c,'#f2dfb0',.45),5,u*9);x.globalCompositeOperation='source-over'});R('legs',(w,h)=>flat(x,w,h,L.c1,.08,9))},
+ skp(x,w,h,L){/* khăn rằn */const a='#efe6d2',c=L.c2||'#1f2a30';x.fillStyle=a;x.fillRect(0,0,w,h);const n=30,m=Math.max(5,Math.round(n*h/w)),q=w/n,z=h/m;x.fillStyle=c;x.globalAlpha=.50;for(let i=0;i<n;i++)x.fillRect(i*q,0,q*.56,h);for(let j=0;j<m;j++)x.fillRect(0,j*z,w,z*.56);x.globalAlpha=.30;for(let i=0;i<n;i++)x.fillRect((i+.74)*q,0,q*.08,h);for(let j=0;j<m;j++)x.fillRect(0,(j+.74)*z,w,z*.08);x.globalAlpha=1;x.fillStyle=L.c1;x.fillRect(0,h*.90,w,h*.022);x.fillRect(0,h*.945,w,h*.012);folds(x,w,h,30,.12,5)}};
+META.mac.bien=META.bien2[0];
+{const p0=perks;perks=function(){p0();const p=(OUTFIT[SV.look.outfit]||{}).perk||{};if(p.run)PK.run=(PK.run||1)*p.run}}
+function moBien(t){const nw=!SV.sea;SV.own.bien=1;SV.sea=1;save();if(nw){AU.sfx('mem');t('Đồ biển đã mở. Xem ở Căn cứ, mục Trang phục.')}return nw}
+/* xuống nước đủ bảy người */
+function xuongNuoc(){SV.nuoc=(SV.nuoc||0)+1;if(SV.nuoc===3)toast('Ba người xuống nước. Đủ bảy thì thành bãi tắm.',2.4);if(SV.nuoc>=7&&!SV.sea)soon(1.8,()=>moBien(s=>toast(s,4)))}
+{const k0=envKill;envKill=function(o,e,kill){k0(o,e,kill);if(o.k==='nuoc')xuongNuoc()};const h0=hideDone;hideDone=function(o,e){h0(o,e);if(o.w)xuongNuoc()}}
+{const m0=moonTap;let n=0,t=0;moonTap=function(){const g=SV.gala;m0();if(MODE!=='title'||!g)return;if(clock-t>2.2)n=0;t=clock;if(++n>=7){n=0;if(moBien(toastT))toastT('Đồ biển đã mở. Xem ở Căn cứ, mục Trang phục.')}}}
+ACH.push(['bien','Bãi tắm đêm','Cho bảy người xuống nước',150,()=>(SV.nuoc||0)>=7]);
+/* đang mặc đồ biển thì thỉnh thoảng Lam nói một câu */
+{const s0=start;start=function(i,cp){s0(i,cp);if(!cp&&SV.look.outfit==='bien'&&(SV.bn=(SV.bn||0)+1)%2===1)soon(7,()=>quip('bien2',.9))}}

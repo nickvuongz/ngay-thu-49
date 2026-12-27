@@ -21,7 +21,7 @@ function shieldHit(b){const P=G.P,q=P.shd,e=q.e,a=Math.atan2(b.vy,b.vx);q.hp--;e
 {const f0=fire;fire=function(e){const q=G.P.shd;if(q&&Math.random()<.55&&e.no!==undefined){e.br=0;e.cd=Math.max(e.cd,1.2);bark(e,'shd',!(G.shT>G.t));G.shT=G.t+5;return}f0(e)}}
 function shieldTick(dt){const P=G.P,q=P.shd;if(!q)return;const e=q.e;q.t+=dt;if(e.s!=='idle'||P.hp<=0){P.shd=null;e.shd=0;return}P.sneak=false;const c=Math.cos(P.a),n=Math.sin(P.a);e.x=P.x+c*5.4;e.y=P.y+n*5.4;e.a=P.a;e.det=0;if(Math.random()<dt*.35)G.E.some(o=>o.s==='combat')&&bark(e,'shd',1)}
 /* ---------- cải trang ---------- */
-const canDis=e=>(!XM||XM===MODES.ks)&&!G.D.dream&&!G.P.dis&&!e.strip&&['gun','shot'].includes(e.t)&&G.al<2&&!G.fight;
+const canDis=e=>(!XM||XM===MODES.ks)&&!G.D.dream&&!G.P.dis&&!e.strip&&['gun','shot'].includes(e.t)&&G.al<2&&!G.fight&&!(W3&&(h=>h&&h.cuts&&Object.keys(h.cuts).length)(W3.hs.get(e)));
 function reLam(look){const W=W3,P=G.P,h=W.hs.get(P);if(h){h.dispose();W.hs.delete(P)}W.P=W.add(P,look);W.P.wind=v3();W.P.snap&&W.P.snap();const k=W.P;k.ry=YAW(P.a);hk=''}
 function lookDis(e){const q=lookOf(e),L=lookLam();return{...L,outfit:q.outfit,acc:q.acc&&q.acc!=='kinh'?q.acc:'mu',hat:q.hat||q.c1||'#2a2a30',c1:q.c1||'',c2:q.c2||'',shirt:q.shirt,tie:q.tie,badge:q.badge}}
 function disguise(e){const P=G.P;P.busy=1.0;P.act=null;e.strip=1;AU.sfx('page');AU.sfx('grab',.6);blink();soon(.12,()=>{P.dis={no:e.no};P.bl=0;reLam(lookDis(e));FX('puff',P.x,P.y,{c:'#d8cbb0'});once3('dis','Đang mặc đồ lính. Đi đứng bình thường thì không ai để ý. Đừng rón rén, đừng nổ súng, đừng lại quá gần.',6);quip('cait',.8)})}
