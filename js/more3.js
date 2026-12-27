@@ -3,7 +3,7 @@
  mặc đồ lính cải trang, kẻ trọng thương bò đi, nối đòn sau khi kết liễu, cảnh chậm cho kẻ cuối cùng */
 const WK=()=>G.frz>0?.07:G.slo>0?.27:1,gain=v=>{const P=G.P;P.ng=Math.min(1,(P.ng||0)+v)};
 const once3=(k,t,s=4)=>{const m=SV.hd3=SV.hd3||{};if(m[k])return;m[k]=1;save();toast(t,s)};
-const quip=(k,p=1)=>{if(Math.random()<p&&!(G.qpT>G.t)&&!ME.sp){G.qpT=G.t+16;const L=META[k];meSay(L[Math.random()*L.length|0],.12)}};
+const quip=(k,p=1)=>{if(typeof nvQuip==='function'&&nvQuip(k,p))return;if(Math.random()<p&&!(G.qpT>G.t)&&!ME.sp){G.qpT=G.t+16;const L=META[k];meSay(L[Math.random()*L.length|0],.12)}};
 /* ---------- nhịp chậm ---------- */
 function slowKey(){const P=G&&G.P;if(MODE!=='play'||!P||P.hp<=0||XM&&XM.noT)return;if(G.slo>0){G.slo=0;AU.sfx('nhanh');return}if((P.ng||0)<.25){if(!(G.ngT>G.t)){G.ngT=G.t+3;toast('Nhịp chưa đủ. Hạ gục hoặc gạt đạn để nạp thêm.',1.8)}return}G.slo=1;AU.sfx('cham');quip('nhip',.4)}
 /* ---------- gạt đạn, đỡ đòn ---------- */

@@ -69,7 +69,7 @@ function player(dt){const P=G.P,m=Math.min(1,hyp(IN.x,IN.y)),ox=P.x,oy=P.y;P.rc=
  G.items=G.items.filter(o=>{if(o.k==='coin'&&o.f<1){o.f+=dt/.42;if(o.f>=1){AU.sfx('coin');hear(o.x,o.y,100,'coin');if(PK.xu){P.coin=Math.min(P.cmax,P.coin+1);FX('spark',o.x,o.y,{c:'#ffe08a',n:8});return false}}return true}
   if(hyp(o.x-P.x,o.y-P.y)>12)return true;const W=P.am;
   if(o.k==='coin'){if(P.coin>=P.cmax)return true;P.coin++;AU.sfx('pick');return false}
-  if(o.k==='gun'){if(P.drag||P.busy>0||(P.am[o.w][0]+P.am[o.w][1]>0&&P.guns.includes(o.w)&&arc()))return true;if(arc()&&P.gun&&P.am[P.gun][0]>0)return true;giveGun(o.w,o.n);return false}
+  if(o.k==='gun'){if(P.drag||P.busy>0||(P.am[o.w]&&P.am[o.w][0]+P.am[o.w][1]>0&&P.guns.includes(o.w)&&arc()))return true;if(arc()&&P.gun&&P.am[P.gun][0]>0)return true;giveGun(o.w,o.n);return false}
   if(o.k==='heal'){if(PK.mau){if(!(G.bmT>G.t)){G.bmT=G.t+4;toast('Lá bùa Máu gọi máu chê bánh mì.',1.6)}return true}if(P.hp>=P.max)return true;P.hp=Math.min(P.max,P.hp+2);AU.sfx('pick');FX('heal',P.x,P.y);toast('Bánh mì. Thêm hai nén nhang.',1.6)}
   if(o.k==='ammo'){const n=o.sm?.5:1;const dn=PK.dan||1;W.pistol[1]=Math.min(48*dn,W.pistol[1]+(o.sm?6:14)*dn);if(P.guns.includes('shotgun'))W.shotgun[1]=Math.min(24,W.shotgun[1]+(o.sm?1:5)*dn);if(P.guns.includes('smg'))W.smg[1]=Math.min(130,W.smg[1]+(o.sm?8:30)*dn);AU.sfx('pick');if(!o.sm)toast('Nhặt được đạn',1)}
   if(!o.sm)G.took.push(o.x+','+o.y);

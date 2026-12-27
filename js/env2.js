@@ -31,7 +31,7 @@ const TPT={0:['phuy','roi','day'],1:['day','roi'],2:['day','phuy'],3:['phuy','da
   V:[...EV0,[.21,{...LOWV,sx:.98,pz:.02,l:[.30,.06,.42],r:[-.30,.06,.42]}],[.39,{}],[.42,{cx:.42,dx:-.2,l:[.40,.04,.22],r:[-.40,.04,.22]}],[.50,{cx:.28,l:[.32,.06,.38],r:[-.32,.06,.38]}],[.565,{}],[.59,{cx:.42,dx:.2,l:[.40,.0,.20],r:[-.40,.0,.20]}],[.725,{cx:.30}],[.75,{cx:.46,hy:-.10,l:[.32,-.38,.10],r:[-.32,-.38,.10]}],[.88,{sx:.75,hy:-.22}],[1,{sx:.45,hy:-.36,hrx:.1}]],
   ev:[[.09,'sfx','grab'],[.21,'dan',.6],[.41,'dan',.9],[.58,'dan',1.1],[.74,'dan',1.7],[.745,'sap',1.2],[.75,'phun',1.0,.7,'mat']],end:[.88,-.6,0,.2]}};
  for(const k in N){const m=N[k];m.id='mt_'+k;m.n=ENV[k].l;m.k='kill';m.side='env';m.d=.44;m.env=1;if(!m.raw){m.A=bake1(m.A,{...ST0,gp:0});m.V=bake1(m.V,VI0)}EMV[k]=m;MOVES.push(m);if(ENV[k].l1){const n={...m,id:'mn_'+k,n:ENV[k].l1,k:'ko',t:m.t*.72,ev:m.ev.filter(e=>!['phun','cat','ho'].includes(e[1])&&e[0]<.6)};n.A=[...m.A.filter(f=>f[0]<=.57),...m.A.filter(f=>f[0]>=.86)];n.V=[...m.V.filter(f=>f[0]<=.59),...m.V.filter(f=>f[0]>=.88)];EMV['n_'+k]=n;MOVES.push(n)}}
- for(const k of['phuy','roi','day','tuong'])MOVES.push({id:'mt_'+k,n:ENV[k].l,k:'kill',side:'env',env:1,trap:1,A:[],V:[],ev:[],t:1})}
+ for(const k of['phuy','roi','day'])MOVES.push({id:'mt_'+k,n:ENV[k].l,k:'kill',side:'env',env:1,trap:1,A:[],V:[],ev:[],t:1})}
 /* ---------- hiệu ứng ---------- */
 const spk9=(x,y,z,n,c=['#ffd890','#fff4d0'],s=3)=>{if(W3)for(let i=0;i<n;i++){const a=Math.random()*6.283,v=.6+Math.random()*s;W3.pa.add(x+rr(.08),y+rr(.08),z+rr(.08),Math.cos(a)*v,.8+Math.random()*2.4,Math.sin(a)*v,.3+Math.random()*.4,c[i%c.length],.022+Math.random()*.02,{g:7,dr:.6})}};
 Object.assign(EVX,{

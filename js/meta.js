@@ -26,7 +26,7 @@ function mePick(k,rand){const L=META[k],n=mt().n;let b=0,bs=1e9;L.forEach((_,i)=
 /* nói một câu với người chơi: phụ đề riêng, không có tên người nói */
 function meSay(l,wait=0){if(!l)return;ME.q.push([l,clock+wait]);}
 function meTalk(){if(ME.sp&&(clock>AU.sayEnd+.45||AU.sayT!==ME.txt)){ME.sp=0;$('me').classList.remove('on')}
- const q=ME.q[0];if(!q||ME.sp||clock<q[1]||loading||FM||TK||PAN||['dead','wait','film','talk'].includes(MODE))return;if(AU.cs&&clock<AU.sayEnd)return;ME.q.shift();const l=q[0];ME.sp=1;AU.sayT=ME.txt=l[0];AU.say('lam',l[0]);$('me').textContent=l[0];enSub($('me'),'lam',l[0]);$('me').classList.add('on');$('hint').hidden=true;hT=0;ME.lm=l[1];if(l[2]&&GEST[l[2]]){ME.g=l[2];ME.gt=0}}
+ const q=ME.q[0];if(!q||ME.sp||clock<q[1]||loading||FM||TK||PAN||['dead','wait','film','talk'].includes(MODE))return;if(AU.cs&&clock<AU.sayEnd)return;ME.q.shift();const l=q[0];ME.sp=1;AU.sayT=ME.txt=l[0];AU.say(l[3]||'lam',l[0]);$('me').textContent=l[0];enSub($('me'),l[3]||'lam',l[0]);$('me').classList.add('on');$('hint').hidden=true;hT=0;ME.lm=l[1];if(l[2]&&GEST[l[2]]){ME.g=l[2];ME.gt=0}}
 function meHush(){ME.q.length=0;if(ME.sp){ME.sp=0;AU.stopSay();$('me').classList.remove('on')}}
 /* câu xen ngang lúc đang chơi, không dừng, không đổi máy quay */
 function aside(k,o={}){if(!G||clock<ME.cd&&!o.f||G.al>0||G.fight||G.D.dream&&!o.f)return false;const once=o.once;if(once){const s=G.meS=G.meS||{};if(s[k])return false;s[k]=1}ME.cd=clock+22;meSay(o.i!==undefined?META[k][o.i]:mePick(k),o.w||0);return true}

@@ -68,8 +68,6 @@ FT.nhip=[
   tin:[['lam','Sổ cháo. Bốn mươi bốn trang. Từ trang ba mươi trở đi không ghi tiền nữa.','buon']],
   ve:[['nam','Thôi, sổ sắp khoá rồi. Cháu ra đây, chú cộng cho xong dòng cuối.','met']]}];
 Object.assign(META,{
- tuong:[['Tường vừa đi đấy. Tôi thấy rồi, đừng giả vờ.','dua'],['Khách sạn này không cần kiến trúc sư. Nó tự đổi ý.','dua'],['Lúc nãy cửa ở bên này mà. Bạn nhớ giúp tôi với.','nghi']],
- mt_tuong:[['Đứng đâu không đứng, đứng đúng chỗ tường đi.','dua']],
  mt_ep:[['Mỏng hơn tờ khai của tôi rồi.','lanh']],
  mt_thangm:[['Cửa đang đóng, xin đừng cho đầu vào.','dua']],
  mt_giat:[['Vắt mạnh, không là.','lanh']],

@@ -1,5 +1,5 @@
 /* ===== SÁT THỦ THẦM LẶNG =====  lối chơi kiểu Hitman: ấm trà bỏ thuốc, đài gây chú ý, khay trà của trùm, người quen mặt nhìn ra đồ giả,
- giả vờ làm việc, tai nạn không gây báo động, lắng nghe sau tường, hợp đồng và chấm sao mỗi đêm */
+ giả vờ làm việc, tai nạn không gây báo động, lắng nghe sau tường */
 Object.assign(ENVY,{tra:.80,dai:.92,khay:.90});
 const HMN={tra:'Bàn trà',dai:'Cái đài',khay:'Khay trà của '},HMR=17;
 /* ---------- đặt đồ ---------- */
@@ -22,7 +22,7 @@ const hmThoi=e=>{if(e.hj){const j=e.hj;e.hj=null;e.hold=0;e.path=null;e.tm=0;if(
    else{if(q.t>1.8&&!q.a){q.a=1;bark(e,'bung',1);setA(e,'omb',3.4);e.hold=1}if(q.a)e.mv=0;if(q.t>5.0){e.trung=null;e.hold=0;hmThoi(e);drop(e,e.a+rnd(-.5,.5),{imp:[0,-.2,0],quiet:1});tn9(e,1);G.st.tra=(G.st.tra||0)+1;diem('mt',e,{id:'hm_chuot',n:'Trà chuột'});AU.sfx('thud',.7);soon(.9,()=>quip('hm_chuot',.6))}}}}}
 /* tai nạn: tìm thấy thì chỉ thở dài rồi đi */
 function tn9(e,no){if(e.tn)return;e.tn=1;G.st.tn=(G.st.tn||0)+1;if(!no&&G.al===0)soon(1.8,()=>quip('hm_tn',.35))}
-{const k0=tpKill;tpKill=function(o,e,im,f,b){k0(o,e,im,f,b);tn9(e)};const t0=kepTuong;kepTuong=function(e,x,y){t0(e,x,y);tn9(e)};const e0=envKill;envKill=function(o,e,kill){e0(o,e,kill);if(kill&&['nuoc','thangm','be','bon','ep','rang','giat','lo','quat','bep'].includes(o.k)&&!G.E.some(q=>q!==e&&act(q)&&!q.boss&&hyp(q.x-e.x,q.y-e.y)<110&&los(q.x,q.y,e.x,e.y)))tn9(e)}}
+{const k0=tpKill;tpKill=function(o,e,im,f,b){k0(o,e,im,f,b);tn9(e)};const e0=envKill;envKill=function(o,e,kill){e0(o,e,kill);if(kill&&['nuoc','thangm','be','bon','ep','rang','giat','lo','quat','bep'].includes(o.k)&&!G.E.some(q=>q!==e&&act(q)&&!q.boss&&hyp(q.x-e.x,q.y-e.y)<110&&los(q.x,q.y,e.x,e.y)))tn9(e)}}
 /* ---------- mỗi khung ---------- */
 function hmTick(dt){const P=G.P;if(!G.hm||G.fight)return;for(const o of G.hm){o.t+=dt;if(o.k==='tra'&&!o.het){o.cd-=dt;if(o.cd<=0){const e=G.al<2&&hmGoi(o,'tra',o.p?300:230);o.uo=o.uo||0;o.cd=(o.p?6:20)+Math.random()*(o.p?5:16);if(e&&hyp(e.x-P.x,e.y-P.y)<220&&Math.random()<.7)soon(.4,()=>act(e)&&bark(e,'uong'))}}
   if(o.k==='dai'&&o.on){if(o.wt>0){o.wt-=dt;if(o.wt<=0){AU.sfx('radio',1);o.mt=0}continue}if((o.mt=(o.mt||0)-dt)<=0){o.mt=1.7;AU.dai&&AU.dai(o.x,o.y);FX('ring',o.x,o.y,{r:5.5,k:'step'})}if(o.on===1&&(o.gt=(o.gt||0)-dt)<=0){o.gt=1.2;const e=hmGoi(o,'dai',250);if(e){o.on=2;e.dai=1;soon(.3,()=>act(e)&&bark(e,'dai',1))}else if(o.t>40)o.on=0}}}
@@ -55,11 +55,4 @@ function hmView(dt){const W=W3,P=G.P;if(!W.hm||!W.ng)return;const li=cl(((P.li||
  let n=0,q=0;if(pl)for(const e of G.E){if(!act(e)||e.boss||e.s==='idle')continue;const d=hyp(e.x-P.x,e.y-P.y);if(li>.02&&d<250&&n<W.ng.length){const o=W.ng[n++],a=li*(1-d/290)*(.55+.25*Math.sin(W.t*4+e.x));o.g.visible=true;o.g.position.set(e.x/T,.05,e.y/T);o.g.rotation.y=YAW(e.a)+Math.PI;for(const m of[o.r,o.c]){m.material.opacity=a;m.material.color.set(e.qm?'#ffffff':e.t==='dog'?'#ff9a6a':'#ffd08a')}}
   if(e.qm&&(P.dis||li>.3)&&d<230&&q<W.qd.length){const s=W.qd[q++];s.visible=true;s.position.set(e.x/T,2.02,e.y/T);s.material.opacity=P.dis?.95:li*.8}}for(;n<W.ng.length;n++)W.ng[n].g.visible=false;for(;q<W.qd.length;q++)W.qd[q].visible=false}
 {const g0=gore2Tick;gore2Tick=function(dt){g0(dt);if(W3&&G)hmView(dt)}}
-/* ---------- hợp đồng và chấm sao ---------- */
-const HDG=[['bong','Bóng ma','Không ai nhìn thấy bạn',s=>s.spot===0],['xac','Không để lộ xác','Không ai tìm ra người nằm',s=>s.alarm===0],['mot','Đúng một người','Cả đêm chỉ trùm chết',s=>s.kills===0],['im','Không một tiếng súng','Tới tận cửa trùm chưa bắn phát nào',s=>s.sh0===0],['tn','Toàn tai nạn','Ba người chết mà trông như tai nạn',s=>(s.tn||0)>=3],['tra','Mời trà','Hai người uống trà của bạn',s=>(s.tra||0)>=2],['aq','Đúng đồng phục','Gặp trùm khi đang mặc đồ lính',s=>!!s.aq],['khay','Phục vụ tận phòng','Bỏ thuốc vào khay trà của trùm',s=>!!(G.hm&&G.hm.some(o=>o.k==='khay'&&o.p))]];
-const HDN=['Cả bến đều nghe','Ồn ào','Tạm được','Gọn gàng','Chuyên nghiệp','Sát thủ thầm lặng'];
-function hdSao(s){return(s.spot===0?1:0)+(s.alarm===0?1:0)+(s.kills-(s.tn||0)<=0?1:0)+(s.sh0===0?1:0)+(s.spot<=1&&s.time<720?1:0)}
-function hdEnd(){if(!G||XM||G.D.dream||G.i>=LV.length)return'';const s=G.st,D=SV.hd=SV.hd||{},i=G.i,goal=G.D.goal,L=HDG.filter(h=>!goal||!['mot','aq','khay'].includes(h[0]));let g=0;const R=L.map(h=>{const k=i+'_'+h[0],ok=h[3](s),nw=ok&&!D[k];if(nw){D[k]=1;g+=60}return[h,ok,D[k],nw]}),n=hdSao(s),old=(SV.sao=SV.sao||{})[i]||0;SV.sao[i]=Math.max(old,n);SV.gold+=g;const done=R.filter(r=>r[2]).length;if(g)ttUp&&ttUp('hd');save();return`<div class="hdg"><div class="hd"><b>${HDN[n]}</b><span aria-label="${n} trên 5 sao">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span></div>${R.map(([h,ok,d,nw])=>`<p class="${d?'on':''}"><i>${d?'✓':''}</i><span><b>${h[1]}</b> ${h[2]}</span>${nw?'<em>+60</em>':''}</p>`).join('')}<small>${done===R.length?'Đã xong mọi hợp đồng của đêm này.':'Còn '+(R.length-done)+' hợp đồng. Chơi lại lúc nào cũng được, xong rồi thì vẫn tính.'}</small></div>`}
-{const s0=styleEnd;styleEnd=function(){const h=s0();try{return hdEnd()+h}catch(e){console.warn(e);return h}}}
-ACH.push(['hmsao','Sát thủ thầm lặng','Đạt năm sao trong một đêm',400,()=>Object.values(SV.sao||{}).some(v=>v>=5)],['hmhd','Khách quen','Xong hai mươi hợp đồng',400,()=>Object.keys(SV.hd||{}).length>=20]);
 for(const m of[['hm_ngu','Mời trà ngủ','ko'],['hm_chuot','Mời trà chuột','kill']])MOVES.push({id:m[0],n:m[1],k:m[2],side:'env',env:1,trap:1,A:[],V:[],ev:[],t:1});

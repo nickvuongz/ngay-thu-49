@@ -21,7 +21,7 @@ const UPS={noise:{n:'Ống giảm thanh dài',d:'Tiếng súng lục nhỏ đi 4
  hp1:{n:'Nén nhang thứ sáu',d:'Chịu thêm được một phát đạn',g:'body',c:350},hp2:{n:'Nén nhang thứ bảy',d:'Chịu thêm một phát nữa',g:'body',c:700,need:'hp1'},shoe:{n:'Đế giày cao su',d:'Tiếng chân nhỏ đi 30%',g:'body',c:240},glove:{n:'Găng tay da',d:'Hạ gục nhanh gấp rưỡi',g:'body',c:300},ear:{n:'Tai thính',d:'Thấy bóng lính qua tường khi rón rén',g:'body',c:380}};
 let PK={hp:0,coin:0,step:1,dark:1,drag:1,reload:1,take:1,seen:1,ghost:0,gold:1,tip:0};
 function perks(){const p=(OUTFIT[SV.look.outfit]||{}).perk||{},u=SV.ups;PK={hp:(p.hp||0)+(u.hp1?1:0)+(u.hp2?1:0),coin:p.coin||0,step:(p.step||1)*(u.shoe?.7:1),dark:p.dark||1,drag:p.drag||1,reload:p.reload||1,take:(p.take||1)*(u.glove?.66:1),seen:p.seen||1,ghost:p.ghost||0,gold:p.gold||1,tip:p.tip||0};if(XM&&XM.perks)XM.perks()}
-const mag=k=>Math.max(1,Math.round((GUN[k].mag+(k==='pistol'&&SV.ups.pmag?4:k==='shotgun'&&SV.ups.smag?2:k==='smg'&&SV.ups.mmag?14:0))*(PK.magK||1)));
+const mag=k=>k==='matau'?1:Math.max(1,Math.round(((k==='kim'&&SV.ups.vk1?15:GUN[k].mag)+(k==='pistol'&&SV.ups.pmag?4:k==='shotgun'&&SV.ups.smag?2:k==='smg'&&SV.ups.mmag?14:0))*(PK.magK||1)));
 const FOE={gun:{hp:3,sp:29,run:56,cd:1},shot:{hp:4,sp:27,run:62,cd:1.5},armor:{hp:7,sp:24,run:44,cd:1.6},dog:{hp:2,sp:34,run:108,cd:1.1}};
 const id=(x,y)=>y*G.W+x;
 const tileAt=(x,y)=>x<0||y<0||x>=G.W||y>=G.H?WL:G.tiles[y*G.W+x];
@@ -62,7 +62,7 @@ function load(i,cp){
   else if(c==='*')G.lamps.push({x:X,y:Y,on:1,fl:rnd(9)});
   else if(c==='&')G.items.push({k:'key',x:X,y:Y});else if(c==='$')G.items.push({k:'ammo',x:X,y:Y});else if(c==='!')G.items.push({k:'heal',x:X,y:Y});else if(c==='?')G.items.push({k:'mem',x:X,y:Y});
   else if(c==='@')start=[X,Y];else if(/[a-zA-Z0-9]/.test(c)||c>='\uE000')G.mk[c]=[X,Y];
-  G.tiles[k]=t;G.kind[k]=fl===':'?'carpet':fl==='_'?'track':(D.mode||x>=(D.W0||1e9)||y>=(D.H0||1e9)?0:D.th===0&&y>=26||D.th===5&&y>=28||D.th===8&&y<8)?'shop':''}
+  G.tiles[k]=t;G.kind[k]=fl===':'?'carpet':fl==='_'?'track':(D.mode||x>=(D.W0||1e9)||y>=(D.H0||1e9)?0:D.th===0&&y>=(D.wdy||26)||D.th===5&&y>=(D.wdy||28)||D.th===8&&y<8)?'shop':''}
  // đấu trường: loang từ vị trí trùm
  const Z=G.mk.Z,ar=G.arena=new Uint8Array(W*H),q=[(Z[1]/T|0)*W+(Z[0]/T|0)];ar[q[0]]=1;while(q.length){const c=q.pop();for(const n of[c+1,c-1,c+W,c-W]){const t=G.tiles[n];if(n<0||n>=W*H||ar[n]||G.dm[n]||t===WL||t===TR||t===WA)continue;ar[n]=1;q.push(n)}}
  if(D.th===4&&!D.mode)for(let k=0;k<W*H;k++)if(ar[k])G.kind[k]='shop';

@@ -6,12 +6,14 @@ Game web 3D bắn súng góc nhìn từ trên xuống, có lén lút, kể chuy�
 
 ## Trong game có gì
 
-- Chín đêm ở Cảng Vọng, tám trùm, ba kết thúc. Mỗi đêm có khu sau dựng lại theo từng lần chơi, tường tự dời chỗ giữa màn
+- Chín đêm ở Cảng Vọng, tám trùm, ba kết thúc. Đêm đã qua mà chơi lại thì phòng ốc xây mới hết: số phòng, lối đi, chỗ để chìa, đường tuần tra
 - Lén lút hoặc nổ súng: túm người làm lá chắn, giấu xác, trốn vào tủ
-- Lối sát thủ thầm lặng: cải trang, giả vờ làm việc, bỏ thuốc vào ấm trà, bật đài dụ lính, dàn cảnh tai nạn, tám hợp đồng và năm sao mỗi đêm
-- Kết liễu bằng đồ vật trong màn, bẫy bắn từ xa và hơn tám mươi đòn để sưu tầm
-- Khách sạn nhiều tầng với sáu kiểu bố cục, chọn cửa thang, nghỉ giữa chừng chơi tiếp được; đấu tám trùm liên tiếp, thử thách mỗi ngày
-- Xem lại cả màn như phim, cây kỹ năng, chế độ chụp ảnh, căn cứ đổi ngoại hình và trang phục
+- Lối sát thủ thầm lặng: cải trang, giả vờ làm việc, bỏ thuốc vào ấm trà, bật đài dụ lính, dàn cảnh tai nạn
+- Bảy món vũ khí, trong đó có mã tấu, kim châm, nỏ và súng ổ quay. Tuyệt chiêu tung ra khi nồi nước sôi
+- Kết liễu bằng đồ vật trong màn, bẫy bắn từ xa và hơn chín mươi đòn, đòn nào không thích thì tắt được
+- Khách sạn kiểu roguelike: ba khu, sơ đồ rẽ nhánh, năm hệ bùa ghép với nhau, quầy hàng, phòng lạ, lính mang bùa, bàn thờ nâng cấp giữ mãi, bốn nhân vật chơi được
+- Đấu tám trùm liên tiếp, thử thách mỗi ngày
+- Xem lại cả màn như phim, cây kỹ năng bốn nhánh, chế độ chụp ảnh, căn cứ đổi ngoại hình và trang phục
 - Phụ đề tiếng Việt, lồng tiếng Anh
 
 ## Cách chơi
