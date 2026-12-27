@@ -4,7 +4,7 @@ WHO.dai='Tổng đài';WHO.batu='Bà Tư';WHO.chin='Ông Chín';
 FT.call=[
 [['dai','Dạ, tổng đài chăm sóc khách hàng đã mất xin nghe.','tinh'],
 ['lam','Tôi có gọi đâu. Điện thoại này còn chưa cắm dây mà.','nghi'],
-['dai','Dạ, bên em gọi ạ. Hồ sơ của chị để nhầm ngăn, phiền chị tự vào nhà lưu trữ lấy giúp.','tinh'],
+['dai','Dạ, bên em gọi ạ. Chị cứ nghĩ thôi, bên em nghe rõ lắm. Hồ sơ của chị để nhầm ngăn, phiền chị tự vào nhà lưu trữ lấy giúp.','tinh'],
 ['dai','Trong đó toàn bác bảo vệ già, không ai làm gì sai. Chị đừng đụng vào bác nào nhé.','tinh'],
 ['lam','Không đụng ai, không ai thấy. Tôi đi lấy giấy khai tử của mình mà như đi ăn trộm.','dua']],
 [['dai','Dạ, em lại phiền chị. Dưới hầm rạp Hải Âu đêm nay có mấy người đang cá với nhau.','tinh'],
@@ -32,7 +32,7 @@ FT.call=[
 /* sảnh tầng thượng */
 FT.letan=[['dai','Dạ, chúc mừng chị đã lên tới nơi. Chị là người đầu tiên. Trong đêm nay thôi ạ.','tinh'],
 ['lam','Khoan. Sao cô lại có mặt của tôi?','ngac'],
-['dai','Dạ, chị để quên ở sảnh từ lần trước ạ.','tinh'],
+['dai','Dạ, chị để quên ở sảnh từ lần trước ạ. Cả giọng nữa.','tinh'],
 ['lam','Mấy cuộc gọi đó là cô nghĩ ra à?','gat'],
 ['dai','Dạ không. Em chỉ đọc lại thôi. Người ta bấm thì em gọi.','tinh'],
 ['lam','Ai bấm?','lanh'],
@@ -48,7 +48,7 @@ hoso:[['Ngày mất của tôi ghi trước hôm cháy một ngày. Giờ tôi m
 quet:[['Một phát là đi đấy. Nhìn trước rồi hẵng đạp cửa.','tinh'],['Đứng dậy. Ván nữa.','lanh'],['Suýt. Rất suýt.','met'],['Bạn bấm chậm hay tôi chết nhanh?','nghi'],['Hết người rồi. Tự nhiên im quá nhỉ.','buon']],
 tra:[['Đi thẳng lưng, mặt tỉnh. Giống hệt đi ăn cỗ.','tham'],['Nó nhìn tôi kìa. Đừng khom, đừng rút súng.','tham'],['Xong việc. Đi ra như chưa có gì. Tiếc mâm cỗ thật.','dua']],
 thu:[['Họ tới đấy. Bạn trông lưng cho tôi nhé.','lanh'],['Còn nữa đấy. Nhặt đạn đi.','gat'],['Im rồi. Bà cụ ngủ mất từ lúc nào kìa.','am']],
-ks:[['Tầng nào cũng giống một chỗ tôi từng đánh nhau. Khách sạn này tiết kiệm thật.','dua'],['Bùa nào cũng có cái giá của nó. Bạn chọn đi, tôi chịu.','dua'],['Lại về sảnh. Đồ thì họ giữ hết rồi.','met'],['Tầng này không được để ai thấy. Tôi nói nhỏ thôi đấy.','tham'],['Tầng này thì khỏi giữ ý.','lanh'],['Thang máy đang xuống. Ráng giữ một phút.','gat'],['Người giấy à? Đốt là xong chứ gì.','lanh'],['Lên tới đây rồi mà bạn vẫn chưa buồn ngủ à?','am']],
+ks:[['Tầng nào cũng giống một chỗ tôi từng đánh nhau. Khách sạn này tiết kiệm thật.','dua'],['Bùa nào cũng có cái giá của nó. Bạn chọn đi, tôi chịu.','dua'],['Lại về sảnh. Đồ thì họ giữ hết rồi.','met'],['Tầng này không được để ai thấy. Tôi nghĩ nhỏ thôi đấy.','tham'],['Tầng này thì khỏi giữ ý.','lanh'],['Thang máy đang xuống. Ráng giữ một phút.','gat'],['Người giấy à? Đốt là xong chứ gì.','lanh'],['Lên tới đây rồi mà bạn vẫn chưa buồn ngủ à?','am']],
 dap:[['Cái này tôi học từ hồi đạp xe đi giao mì.','dua']],
 cua:[['Cửa này nợ tôi.','lanh']],
 chup:[['Cho mượn tí nhé.','dua']],
@@ -56,7 +56,7 @@ nem:[['Hết đạn thì ném. Hơi đắt, nhưng mà vui.','dua']],
 mau:[['Áo này coi như xong. Bạn biết giặt máu không?','met'],['Toàn máu người khác thôi. Tôi thề.','dua']],
 bimat:[['Bảy lần. Bạn rảnh thật đấy. …Thôi được, tôi mở tủ.','dua'],['Mặc thế này đi báo thù thì hơi phí. Nhưng mà đẹp.','dua']],
 tuoi:[['Đủ tuổi chưa đấy? Tôi hỏi thật.','nghi']],
-goi:[['Điện thoại reo kìa. Bạn nghe đi, tôi ngại.','dua']]});
+goi:[['Điện thoại reo kìa. Tôi nghe thì được, trả lời thì chịu. Bạn nghe đi.','dua']]});
 Object.assign(META.mac,{dahoi:['Đầm dạ hội. Đi báo thù mà như đi nhận giải.','dua'],lua:['Hở lưng thế này, trúng gió còn chết trước trúng đạn.','dua'],bo2:['Da bó thế này, bạn thở hộ tôi một nửa nhé.','met']});
 /* bảo vệ già, khách dự cưới, bà Tư */
 Object.assign(BARK,{bv_see:[['Ai đấy? Mèo à?','nghi'],['Lại chuột rồi.','met']],bv_noise:[['Cái gì rơi thế nhỉ?','nghi'],['Có ai ở đấy không?','nghi']],bv_spot:[['Này cô kia! Đứng lại!','lon'],['Ối giời ơi! Trộm!','hoang']],bv_clear:[['Chắc gió thôi. Già rồi, nghe linh tinh.','met'],['Không có ai. Về pha ấm trà.','tinh']],

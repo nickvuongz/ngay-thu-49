@@ -111,7 +111,7 @@ function combat(e,dt,v,F){const P=G.P,q=G.sq,d=hyp(P.x-e.x,P.y-e.y);if(v)see(e);
  if(v&&d<96&&!e.sq9&&e.t==='gun'&&canSur()&&(e.hp<=1||G.st.kills+G.st.ko>=4)&&!G.E.some(o=>o!==e&&o.s==='combat'&&!o.boss)){e.sq9=1;if(rnd()<(e.hp<=1?.6:.22)){giveUp(e);return}}
  e.ct-=dt;const RG=e.t==='shot'?96:158;
  /* bóp cò: chờ tới lượt, không bắn qua lưng đồng đội */
- const trig=w=>{if(!v||e.cd>0||Math.abs(ang(e.a,a))>.28||d>RG)return 0;if(lane(e,a,d))return 0;let n=0;for(const o of G.E)if(o!==e&&!o.boss&&(o.wu>0||o.br>0))n++;if(n>=(SV.diff===2?3:2)){e.cd=.18;return 0}e.wu=w;return 1};
+ const trig=w=>{if(!v||e.cd>0||Math.abs(ang(e.a,a))>.28||d>RG)return 0;if(lane(e,a,d))return 0;let n=0;for(const o of G.E)if(o!==e&&!o.boss&&(o.wu>0||o.br>0))n++;if(n>=(DIFF[SV.diff].tay||2)){e.cd=.18;return 0}e.wu=w*(DIFF[SV.diff].w||1);return 1};
  /* đi ngang trong lúc ngắm: đụng tường thì đổi chiều, có người chắn thì lách ra */
  const side=(sp,back)=>{e.face=1;turn(e,a,dt,8);if(!e.sd)e.sd=e.no%2?1:-1;e.sT=(e.sT??rnd(1,2.4))-dt;const o=lane(e,a,d),see1=k=>{const x=e.x-Math.sin(a)*k*9,y=e.y+Math.cos(a)*k*9;return!bad(e,x,y)&&los(q.lx,q.ly,x,y)};if(o&&!(e.sL>G.t)){e.sL=G.t+.8;const k=(o.x-e.x)*Math.sin(a)-(o.y-e.y)*Math.cos(a);e.sd=k>=0?1:-1;e.sT=1.2}else if(e.sT<=0){e.sT=rnd(1.3,3);e.sd*=-1}
   /* bước nữa là khuất mất nó hay đụng tường: đổi chiều, kẹt cả hai bên thì đứng ngắm */if(!see1(e.sd)){if(see1(-e.sd)&&!(e.sQ>G.t)){e.sd*=-1;e.sQ=G.t+.6;e.sT=rnd(1.2,2.4)}else sp=0}
@@ -139,7 +139,7 @@ const canSur=()=>!G.fight&&!G.D.dream&&(!XM||XM===MODES.ks&&['tim','len'].includ
 function giveUp(e){e.s='sur';e.wu=e.br=0;e.radio=0;e.act=null;e.face=0;e.mv=0;e.path=null;e.role='';e.cv=null;e.bub='';e.det=0;e.dis=0;G.st.sur=(G.st.sur||0)+1;bark(e,'xin',1);if(!arc())G.items.push({k:'ammo',x:e.x+Math.cos(e.a)*9,y:e.y+Math.sin(e.a)*9,sm:1});const h=typeof W3!=='undefined'&&W3&&W3.hs.get(e);if(h&&!h.dog)dropGun(h,v3(Math.cos(e.a)*.8,.4,Math.sin(e.a)*.8));soon(1.2,()=>aside('xin',{w:.4}))}
 function push(){const E=G.E;for(let i=0;i<E.length;i++)for(let j=i+1;j<E.length;j++){const a=E[i],b=E[j];if(!act(a)||!act(b))continue;const R=a.pas>G.t&&b.pas>G.t?8:11,dx=b.x-a.x,dy=b.y-a.y,d=hyp(dx,dy);if(d<R&&d>.01){const k=(R-d)/2/d;mv(a,-dx*k,-dy*k);mv(b,dx*k,dy*k)}}}
 /* kẻ từng hạ được Lam: thắng lại thì đòi được nợ */
-function payBack(e){if(!e.rk)return;e.rk=0;SV.gold+=40;delete SV.rev[G.i];save();setTimeout(()=>G&&toast('Đòi lại được món nợ của '+e.gn+'. Thêm 40 đồng.',2.4),900)}
+function payBack(e){if(!e.rk)return;e.rk=0;SV.gold+=20;delete SV.rev[G.i];save();setTimeout(()=>G&&toast('Đòi lại được món nợ của '+e.gn+'. Thêm 20 đồng.',2.4),900)}
 function drop(e,a,o={}){fell(e,1);payBack(e);e.s='dead';e.mv=0;e.kt=0;e.radio=0;e.act=null;e.fa=a??e.a+3.14;e.imp=o.imp;e.kd=o.kd||0;if(!e.boss&&e.t!=='dog')mark9(e.x,e.y);if(!o.quiet)blood(e.x,e.y,o.big?1.9:1.2,o.imp?Math.atan2(o.imp[2],o.imp[0]):a===undefined?undefined:a);const w=near1(e.x,e.y,170,o=>o!==e&&o.s==='combat');if(w)bark(w,'down');if(!e.boss){G.st.kills++;if(!arc()&&(rnd()<.7||G.P.am.pistol[1]<6))G.items.push({k:'ammo',x:e.x,y:e.y,sm:1})}}
 function knock(e,a){fell(e,0);payBack(e);if(e.t==='dog')G.st.dog++;else if(PK.tip){SV.gold+=PK.tip;G.st.tip+=PK.tip}e.s='ko';e.mv=0;e.stun=0;e.det=0;e.kt=0;e.radio=0;e.act=null;e.fa=a??e.a+3.14;G.st.ko++}
 

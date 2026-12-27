@@ -68,7 +68,7 @@ const AU={c:null,on:true,song:null,want:'',step:0,next:0,
   g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(q);q.connect(g);g.connect(o.mu?this.mu:this.fx);s.start(t,Math.random()*.5,d+.05)},
  play(n){if(this.want===n)return;this.want=n;this.song=SONG[n]||null;this.step=0;if(this.c)this.next=this.c.currentTime+.06},
  tick(){const c=this.c,s=this.song;if(!c||!s||c.state!=='running')return;if(this.next<c.currentTime-.3)this.next=c.currentTime+.05;
-  while(this.next<c.currentTime+.16){const sp=60/s.bpm/4,t=this.next,i=this.step,bar=(i>>4)%s.ch.length,k=i&15,R=s.root+s.ch[bar],F=n=>440*2**((n-69)/12);
+  while(this.next<c.currentTime+.16){const sp=60/s.bpm/4/(this.tp9||1),t=this.next,i=this.step,bar=(i>>4)%s.ch.length,k=i&15,R=s.root+s.ch[bar],F=n=>440*2**((n-69)/12);
    const g=(a)=>{if(!a)return'.';const r=a[bar%a.length].split(' ');return r[k]};
    let n=g(s.bass);if(n!=='.')this.osc(F(R+ +n),t,sp*(s.bl||1.7),s.bv||.3,{w:'triangle',mu:1});
    n=g(s.lead);if(n!=='.')this.osc(F(s.root+24+ +n),t,sp*(s.ll||3),s.lv||.09,{w:'p25',mu:1,echo:1,a:.01});

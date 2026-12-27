@@ -29,13 +29,13 @@ function ctx(){const P=G.P;if(P.busy>0)return null;if(XM&&XM.noT)return XM.ctx()
  if(b){if(b.boss)return{k:'melee',e:b,l:'Đánh'};if(b.s!=='combat'||b.stun>0){if(b.t==='armor'&&!(b.stun>0)&&Math.abs(ang(b.a,Math.atan2(b.y-P.y,b.x-P.x)))>1.3)return{k:'melee',e:b,l:'Đánh'};return b.t==='dog'?{k:'take',e:b,l:'Gãi tai'}:{k:'take',e:b,l:'Đánh ngất',l2:G.D.dream?null:'Kết liễu'}}return{k:'melee',e:b,l:'Đánh'}}
  if(P.drag)return{k:'drop',e:P.drag,l:'Thả'};
  const S=G.mk.S;if(S&&G.th===2&&G.power<=0&&hyp(S[0]-P.x,S[1]-P.y)<24)return{k:'power',e:{x:S[0],y:S[1]},l:'Ngắt điện'};
- if(!hot){bd=17;for(const e of G.E)if((e.s==='ko'||e.s==='dead')&&!e.boss&&!e.hide&&!(e.mv0&&e.mv0.m.hang)){const d=hyp(e.x-P.x,e.y-P.y);if(d<bd){bd=d;b=e}}if(b)return{k:'drag',e:b,l:'Kéo'}}return null}
+ if(!hot){bd=17;for(const e of G.E)if((e.s==='ko'||e.s==='dead')&&!e.boss&&!e.hide&&!e.thai&&!(e.mv0&&e.mv0.m.hang)){const d=hyp(e.x-P.x,e.y-P.y);if(d<bd){bd=d;b=e}}if(b)return{k:'drag',e:b,l:'Kéo'}}return null}
 function doAct(kill){const P=G.P,c=G.ctx;if(!c)return;const e=c.e;if(kill&&(c.k!=='take'||!c.l2))kill=0;
  if(c.k==='moc'){G.key=true;e.key=0;P.a=P.fa=Math.atan2(e.y-P.y,e.x-P.x);setA(P,'throw',.45);AU.sfx('key',.6);checkpoint();toast('Đã móc được '+G.D.key,2);say1('moc',0,.1);return}
  if(c.k==='take'){if(XM&&XM.took)XM.took(e);const a=Math.atan2(e.y-P.y,e.x-P.x);P.a=P.fa=a;const front=e.t!=='dog'&&e.stun>0&&Math.abs(ang(e.a,a))>1.9,m=pickMove(e,kill,front),d=hyp(e.x-P.x,e.y-P.y),D=m.t*PK.take,dd=m.d*T;if(!front&&e.t!=='dog')e.a=a;else if(e.t!=='dog')e.a=a+3.14;P.rel=0;P.act=null;P.busy=D;P.inv=Math.max(P.inv,D);P.fx=P.x;P.fy=P.y;
   const tx=e.x-Math.cos(a)*dd,ty=e.y-Math.sin(a)*dd;if(!bad(P,tx,ty)){P.x=tx;P.y=ty}else{const k=d-dd;if(k<0){const nx=P.x+Math.cos(a)*dd,ny=P.y+Math.sin(a)*dd;if(!bad(e,nx,ny)){e.x=nx;e.y=ny}}}
-  const wd=ray(e.x,e.y,Math.cos(a),Math.sin(a),48)/T,V=[e];if(m.e2)V.push(m.e2);const sd=m.end[3]*(Math.random()<.5?-1:1);
-  V.forEach((q,i)=>{const s2=i?-1:1,vf=m.end[1],vs=m.two?s2*m.end[3]:sd,imp=[Math.cos(a)*vf-Math.sin(a)*vs,m.end[2],Math.sin(a)*vf+Math.cos(a)*vs],kd=D*m.end[0];q.mv0={m,t:0,d:D,a,wd,i,front};q.stiff=m.stiff||0;if(i){q.a=a;q.x=e.x;q.y=e.y}if(kill){drop(q,front?a:a+3.14,{imp,kd,quiet:1})}else{knock(q,front?a:a+3.14);q.imp=imp;q.kd=kd}if(e.t==='dog')q.kd=D*.6});
+  const wd=ray(e.x,e.y,Math.cos(a),Math.sin(a),48)/T,V=[e];if(m.e2)V.push(m.e2);const sd=m.end[3]*(m.sd||(Math.random()<.5?-1:1));
+  V.forEach((q,i)=>{const s2=i?-1:1,vf=m.end[1],vs=m.two?s2*m.end[3]:sd,imp=[Math.cos(a)*vf-Math.sin(a)*vs,m.end[2],Math.sin(a)*vf+Math.cos(a)*vs],kd=D*m.end[0];q.mv0={m,t:0,d:D,a,wd,i,front};q.stiff=m.stiff||0;q.tone=m.tone;if(i){q.a=a;q.x=e.x;q.y=e.y}if(kill){drop(q,front?a:a+3.14,{imp,kd,quiet:1})}else{knock(q,front?a:a+3.14);q.imp=imp;q.kd=kd}if(e.t==='dog')q.kd=D*.6});
   P.mv0={m,t:0,d:D,a,wd,e,e2:m.e2,x:P.x,y:P.y,k:0,kill,pf:0};G.cine={t:D+.45,x:(P.x+e.x)/2,y:(P.y+e.y)/2,z:kill?.40:.44,a};MVS[m.id]=1;SV.mvs=MVS;if(!kill&&e.t!=='dog'&&Math.random()<.34&&G.t-(G.lk0||-9)>9){G.lk0=G.t;setTimeout(()=>{if(G)AU.bark('lam_k',Math.random()*BARK.lam_k.length|0,0,P.x,P.y)},D*820)}}
  else if(c.k==='melee'){P.busy=.34;P.a=Math.atan2(e.y-P.y,e.x-P.x);setA(P,'melee',.42);P.mk=(P.mk||0)+1;AU.sfx('thud',.8);if(e.boss)hit(e,1.6);else{e.stun=e.t==='armor'?.7:1.1;e.wu=0;e.br=0;e.fl=.12;if(e.t==='armor')e.hp-=1;if(arc()&&e.t!=='armor'){AU.sfx('dam');blood(e.x,e.y,1.4,P.a);G.slow=Math.max(G.slow,.12);drop(e,P.a,{imp:[Math.cos(P.a)*3.4,1.2,Math.sin(P.a)*3.4]})}else if(e.hp<=0)knock(e,P.a);part2(e.x,e.y,'#fff0b0',6)}mv(e,Math.cos(P.a)*5,Math.sin(P.a)*5)}
  else if(c.k==='drag'){P.drag=e;AU.sfx('grab')}else if(c.k==='drop')P.drag=null;
@@ -43,7 +43,7 @@ function doAct(kill){const P=G.P,c=G.ctx;if(!c)return;const e=c.e;if(kill&&(c.k!
 /* sự kiện trong đòn: tiếng, tia lửa, rung máy */
 let MVS=SV.mvs||{};
 function moveTick(dt){const P=G.P,q=P.mv0;if(!q)return;q.t+=dt;const e=q.e,ev=q.m.ev;while(q.k<ev.length&&q.t>=ev[q.k][0]*q.d){const[,n,a]=ev[q.k++],hx0=e.x+Math.cos(q.a)*2,hy0=e.y+Math.sin(q.a)*2;if(n==='sfx')AU.sfx(a,ev[q.k-1][3]||1);else if(n==='hit'){AU.sfx('thud',a);G.shake=Math.max(G.shake,.07*a);part2(hx0,hy0,'#ffe8c0',5);G.slow=Math.max(G.slow,.16)}else if(n==='wall'){AU.sfx('ko');G.shake=.16;const w=Math.min(q.wd*T,34);FX('dust',e.x+Math.cos(q.a)*w,e.y+Math.sin(q.a)*w);hear(e.x,e.y,46,'step')}else if(n==='keng'){AU.sfx('keng',a||1);G.shake=Math.max(G.shake,.06);part2(hx0,hy0,'#fff6c0',10);FX('stars',e.x,e.y,{});G.slow=Math.max(G.slow,.22);hear(e.x,e.y,40,'step')}else if(n==='huh')AU.sfx('huh',.8);else if(n==='rac'){AU.sfx('rac');G.slow=Math.max(G.slow,.2)}else if(n==='dam'){AU.sfx('dam');e.wet=1;stain(.10);blood(e.x,e.y,.9,q.a+rnd(-.9,.9));G.slow=Math.max(G.slow,.18)}else if(n==='pang'){e.wet=1;AU.sfx('pistol',1.5);bigHit(e.x/T,e.y/T,q.a,.7);FX('muzzle',P.x+Math.cos(q.a)*3,P.y+Math.sin(q.a)*3,{a:q.a,s:.55,p:1});blood(e.x+Math.cos(q.a)*5,e.y+Math.sin(q.a)*5,1.3,q.a);G.shake=.08;hear(P.x,P.y,30,'step')}else if(n==='doang'){e.wet=1;AU.sfx('shotgun',1);bigHit(e.x/T,e.y/T,q.a,1.6);stain(.4);FX('muzzle',P.x,P.y,{a:q.a,s:1.8,p:1});blood(e.x,e.y,2.0,q.a);G.shake=.24;hear(P.x,P.y,GUN.shotgun.noise,'shot');const A=P.am.shotgun;if(A[0]>0)A[0]--}else if(n==='gau')AU.sfx('bark',.35);else if(EVX[n])EVX[n](q,e,ev[q.k-1])}
- if(q.t>=q.d){if(['muoi','dep','hu'].includes(q.m.id))aside(q.m.id,{once:1,w:.7});else if(!P.mvN||P.mvN%3===0){ME.fid=1;ME.pg=clock+.35}P.mvN=(P.mvN||0)+1;const F=q.m.A[q.m.A.length-1][1],W=Math.max(0,q.wd-.24),z=F.pz==='W'?W:F.pz||0,c=Math.cos(q.a),n=Math.sin(q.a);mv(P,c*z*T,n*z*T);P.a=P.fa=q.a-(F.yaw||0);P.mv0=null;if(q.m.id==='tuoc'||q.kill)P.cd=.2}}
+ if(q.t>=q.d||mvCut(q)){if(['muoi','dep','hu'].includes(q.m.id))aside(q.m.id,{once:1,w:.7});else if(!P.mvN||P.mvN%3===0){ME.fid=1;ME.pg=clock+.35}P.mvN=(P.mvN||0)+1;mvOut(q);if(q.m.id==='tuoc'||q.kill)P.cd=.2}}
 function throwCoin(a,d){const P=G.P;if(P.coin<=0)return toast('Hết xu. Nhặt lại những đồng đã ném.',1.6);P.coin--;const r=Math.min(d,Math.max(6,ray(P.x,P.y,Math.cos(a),Math.sin(a),d)-6));G.items.push({k:'coin',x:P.x+Math.cos(a)*r,y:P.y+Math.sin(a)*r,sx:P.x,sy:P.y,f:0});setA(P,'throw',.45);AU.sfx('roll')}
 
 function player(dt){const P=G.P,m=Math.min(1,hyp(IN.x,IN.y)),ox=P.x,oy=P.y;P.rc=Math.max(0,(P.rc||0)-dt*7);if(P.act&&(P.act.t+=dt)>P.act.d)P.act=null;for(const k of['cd','rcd','inv','busy','mf','ex','kn'])if(P[k]>0)P[k]-=dt;
@@ -51,8 +51,8 @@ function player(dt){const P=G.P,m=Math.min(1,hyp(IN.x,IN.y)),ox=P.x,oy=P.y;P.rc=
  if(setR>0){setR-=dt;if(setR<=0&&P.gun&&P.am[P.gun][0]<=0)reload()}
  let sp=P.shd?38:P.drag?30*PK.drag:P.sneak?40*(PK.snk||1):80*(PK.run||1);if(P.busy>0)sp*=P.mv0?0:.2;
  if(P.roll>0){P.roll-=dt;mv(P,Math.cos(P.ra)*180*dt,Math.sin(P.ra)*180*dt);if(rnd()<.3)FX('dust',P.x,P.y)}
- else if(m>.12){const a=Math.atan2(IN.y,IN.x);P.fa=a;mv(P,Math.cos(a)*sp*m*dt,Math.sin(a)*sp*m*dt);P.anim+=dt*sp*m*.13;P.mv=1;if(TOUCH&&!IN.fire&&!(P.ex>0))P.a+=clamp(ang(P.a,a),-14*dt,14*dt);
-  if(!P.sneak&&!P.drag){P.step+=dt*m;if(P.step>.29){P.step=0;AU.sfx('step');if(!(XM&&XM.calm&&XM.calm())&&!P.dis)hear(P.x,P.y,44*PK.step,'step');FX('step',P.x,P.y)}}}else{P.mv=0;P.step=.15}
+ else if(m>.12){const a=Math.atan2(IN.y,IN.x);P.fa=a;diMuot(P,Math.cos(a)*sp*m,Math.sin(a)*sp*m,dt);P.anim+=dt*sp*m*.13;P.mv=1;if(TOUCH&&!IN.fire&&!(P.ex>0))P.a+=clamp(ang(P.a,a),-14*dt,14*dt);
+  if(!P.sneak&&!P.drag){P.step+=dt*m;if(P.step>.29){P.step=0;AU.sfx('step');if(!(XM&&XM.calm&&XM.calm())&&!P.dis)hear(P.x,P.y,44*PK.step,'step');FX('step',P.x,P.y)}}}else{P.mv=0;P.step=.15;diMuot(P,0,0,dt)}
  // ngắm
  P.tgt=null;
  const W0=GUN[P.gun],R2=W0?Math.min(W0.r2,215):0;
@@ -74,6 +74,7 @@ function player(dt){const P=G.P,m=Math.min(1,hyp(IN.x,IN.y)),ox=P.x,oy=P.y;P.rc=
   if(o.k==='ammo'){const n=o.sm?.5:1;const dn=PK.dan||1;W.pistol[1]=Math.min(48*dn,W.pistol[1]+(o.sm?6:14)*dn);if(P.guns.includes('shotgun'))W.shotgun[1]=Math.min(24,W.shotgun[1]+(o.sm?1:5)*dn);if(P.guns.includes('smg'))W.smg[1]=Math.min(130,W.smg[1]+(o.sm?8:30)*dn);AU.sfx('pick');if(!o.sm)toast('Nhặt được đạn',1)}
   if(!o.sm)G.took.push(o.x+','+o.y);
   if(o.k==='the'||o.k==='so')return nhatKhu(o);
+  if(o.k==='nl'){nlNhat(o);return false}
   if(o.k==='key'){G.key=true;AU.sfx('key');checkpoint();toast('Đã lấy '+G.D.key,2)}
   if(o.k==='note'){const k=G.i+'_'+o.n;SV.notes[k]=1;save();AU.sfx('page');readNote(G.i,o.n,1)}
   if(o.k==='mem'){G.st.mem=1;SV.mem[G.D.m]=1;save();AU.sfx('mem');memScene()}
@@ -162,7 +163,7 @@ const ally=i=>{const n=G.npc;if(!n)return;n.sayT=2.4;n.say=BARK.khoi_b[i][0];n.t
 const bubble=(b,i)=>{const L=BARK[b.t+'_b'];if(!L)return;G.bsay={b,s:L[i][0],t:2.8};AU.bark(b.t+'_b',i,0,b.x,b.y)};
 function spawn(t,[x,y]){const F=FOE[t];const e={t,x,y,hp:F.hp,a:1.57,ha:null,rt:[[x,y]],ri:0,s:'combat',tm:0,det:1,cd:1.2,lost:0,lx:G.P.x,ly:G.P.y,stun:.7,bub:'!',bt:1,anim:0,mv:0,fl:0,sp:F.sp,min:1,mag:MAGE[t]||8,acc:0,cs:'',ct:0,vo:rnd(3)|0,no:G.E.length,kt:9};G.E.push(e);FX('puff',x,y,{c:'#fff4dc'})}
 function startBoss(){const b=G.boss,P=G.P;if(P.shd)letGo('push');if(P.dis)unDis();G.fight=true;P.drag=null;G.B=[];G.nades=[];b.a=Math.atan2(P.y-b.y,P.x-b.x);P.a=P.fa=b.a+3.14;for(const e of G.E)if(!e.boss&&act(e)&&!e.min){e.s='patrol';e.det=0;e.wu=0;e.br=0}
- const gh=G.st.spot===0;AU.play('');G.cp=G.cp0||G.cp;(XM?(k,f)=>{bubble(b,0);f()}:bossTalk)('pre',()=>{b.mh=BOSS[b.t].hp*1.22*(SV.diff===1?.8:SV.diff===2?1.15:1)*(XM&&XM.bhp?XM.bhp():1);b.hp=b.mh*(gh?.72:1);b.fighting=1;b.s='boss';b.act='walk';b.tm=.8;AU.play(G.th===4&&!XM?'last':'boss');if(gh)toast(b.t==='ngan'||b.t==='dau'?'Không ai kịp báo cho cô ta. Mất cảnh giác!':'Không ai kịp báo cho hắn. Mất cảnh giác!',2.6)})}
+ const gh=G.st.spot===0;AU.play('');G.cp=G.cp0||G.cp;(XM?(k,f)=>{bubble(b,0);f()}:bossTalk)('pre',()=>{b.mh=BOSS[b.t].hp*2.1*(DIFF[SV.diff].bk||1)*(XM&&XM.bhp?XM.bhp():1);b.hp=b.mh*(gh?.92:1);b.gd=0;b.fighting=1;b.s='boss';b.act='walk';b.tm=.8;AU.play(G.th===4&&!XM?'last':'boss');if(gh)toast(b.t==='ngan'||b.t==='dau'?'Không ai kịp báo cho cô ta. Mất cảnh giác!':'Không ai kịp báo cho hắn. Mất cảnh giác!',2.6)})}
 function bossDown(b){b.hp=0;b.fighting=0;b.s='down';b.vis=1;G.won=true;G.B=[];G.tele=[];G.gas=[];G.shake=.5;G.slow=.8;AU.play('');AU.sfx('boom');G.nades=[];for(const e of G.E)if(e.min&&act(e)){e.s='ko';e.kt=0;e.fa=e.a}G.power=0;relit();G.wt=1.3}
 function bossUp(b,dt){if(b.fl>0)b.fl-=dt;if(b.mf>0)b.mf-=dt;b.rc=Math.max(0,(b.rc||0)-dt*7);const bx=b.x,by=b.y;b.mv=Math.max(0,b.mv-dt);if(b.mv>0)b.anim+=dt*9;if(!b.fighting)return;if(b.stun>0){b.stun-=dt;return}const P=G.P;BOSS[b.t].up(b,dt,hyp(P.x-b.x,P.y-b.y),Math.atan2(P.y-b.y,P.x-b.x),b.hp/b.mh);b.bvx=(b.x-bx)/dt;b.bvy=(b.y-by)/dt
  // tiếp tế trong đấu trường

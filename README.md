@@ -7,11 +7,21 @@ Game web 3D bắn súng góc nhìn từ trên xuống, có lén lút, kể chuy�
 ## Trong game có gì
 
 - Chín đêm ở Cảng Vọng, tám trùm, ba kết thúc. Đêm đã qua mà chơi lại thì phòng ốc xây mới hết: số phòng, lối đi, chỗ để chìa, đường tuần tra
+- Nhân vật chính không nói được: người ngoài chỉ thấy tờ phiếu gọi món cô chìa ra, còn ý nghĩ thì người chơi đọc trong bong bóng
+- Nối đòn: hạ xong một người thì lao sang người kế tiếp, máy quay lượn theo
+- Trước mỗi đêm được xin quẻ, quẻ nào cũng có được có mất
+- Thù cũ: lính sống sót nhớ mặt, đêm sau quay lại với biệt danh và cách phòng thủ riêng
+- Nấu mì trước khi đi: tám nguyên liệu, tám công thức để tìm
+- Biến cố giữa đêm: mất điện, mưa to, lính cãi nhau, xe rau tới, điện thoại reo
+- Sáu con mèo để vuốt, mèo đi theo và dụ lính
+- Giao diện dàn cho màn hình ngang trên điện thoại
+- Trùm ba giai đoạn, có thế thủ phải bẻ gãy, mỗi giai đoạn đổi chiêu, sân đấu đổi cảnh theo
+- Lính nhớ cách bạn hay dùng rồi mang đồ khắc chế, có cảnh sát nhận phong bì, lính khiên, xạ thủ, đồ tể, y tá
 - Lén lút hoặc nổ súng: túm người làm lá chắn, giấu xác, trốn vào tủ
 - Lối sát thủ thầm lặng: cải trang, giả vờ làm việc, bỏ thuốc vào ấm trà, bật đài dụ lính, dàn cảnh tai nạn
 - Bảy món vũ khí, trong đó có mã tấu, kim châm, nỏ và súng ổ quay. Tuyệt chiêu tung ra khi nồi nước sôi
 - Kết liễu bằng đồ vật trong màn, bẫy bắn từ xa và hơn chín mươi đòn, đòn nào không thích thì tắt được
-- Khách sạn kiểu roguelike: ba khu, sơ đồ rẽ nhánh, năm hệ bùa ghép với nhau, quầy hàng, phòng lạ, lính mang bùa, bàn thờ nâng cấp giữ mãi, bốn nhân vật chơi được
+- Khách sạn kiểu roguelike: ba khu, sơ đồ rẽ nhánh, năm hệ bùa ghép với nhau, quầy hàng, phòng lạ, lính mang bùa, đồ ám, vũ khí thành tinh, bóng của lượt trước, tầng có luật lạ, bàn thờ nâng cấp giữ mãi, bốn nhân vật chơi được
 - Đấu tám trùm liên tiếp, thử thách mỗi ngày
 - Xem lại cả màn như phim, cây kỹ năng bốn nhánh, chế độ chụp ảnh, căn cứ đổi ngoại hình và trang phục
 - Phụ đề tiếng Việt, lồng tiếng Anh

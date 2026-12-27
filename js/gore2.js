@@ -1,6 +1,6 @@
 /* ===== MÁU, PHẦN 2 =====  tia phun theo nhịp tim, mưa máu, giọt chảy dài trên tường, kẻ bị thương nhỏ máu dọc đường,
  xác trúng đạn vẫn bắn, lính giẫm vũng cũng in dấu. Vẫn là máu cách điệu, không cắt xẻ. Mức: 0 giấy vụn, 1 vừa, 2 nhiều, 3 đẫm */
-const GK=()=>[0,.5,1,1.75][GORE()]||0,BC=['#56060a','#6c090e','#420406','#84100f'];
+const GK=()=>[0,.5,1.1,2.3][GORE()]||0,BC=['#56060a','#6c090e','#420406','#84100f'];
 /* một giọt bay thật: tính trước chỗ rơi để vết trên sàn, trên tường khớp với giọt máu */
 function drop1(x,y,z,vx,vy,vz,s,mark=1){const W=W3;if(!W)return;const g=9.5,tf=(vy+Math.sqrt(Math.max(0,vy*vy+2*g*y)))/g,sp=Math.hypot(vx,vz);W.pn.add(x,y,z,vx,vy,vz,Math.min(1.2,tf),BC[Math.random()*4|0],s,{g,dr:.05});if(!mark||tf>1.6)return;const L=sp*tf,a=Math.atan2(vz,vx);let d=L,wl=null;if(sp>.3){wl=wallAt(x,z,a,L+.05);if(wl)d=wl.d}
  W.bl.Q.push({t:wl?d/sp:tf,f(){if(wl){const t=d/sp,h=y+vy*t-g*t*t/2;if(h>.12&&h<1.9)W.bl.put(wl.x,h,wl.z,s*(2.6+Math.random()*3),0,Math.random()*3|0,{n:wl.n})}else W.bl.put(x+Math.cos(a)*L,0,z+Math.sin(a)*L,s*(2.4+Math.random()*3.4),Math.random()*6.3,Math.random()*3|0)}})}

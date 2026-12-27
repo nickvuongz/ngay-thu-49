@@ -2,7 +2,7 @@
  Ghi trạng thái (không ghi hình): vị trí 20 lần mỗi giây, thay đổi rời rạc, sự kiện máu, tiếng, lời.
  Chết rồi chơi lại từ điểm lưu thì phần hỏng bị cắt, chỉ còn đường đã thắng. Xem lại thì dựng lại màn rồi diễn theo bản ghi, máy quay tự tìm góc. */
 let REC=null,REP=null,RVW=0,RDP=0;
-const RKV=['hide','s','gun','mk','sneak','hid','cr','face','fl2','hold','mood','fighting','hp','strip','rk','kd','stiff','wet','shdd','fi','ps','vis','ra','fa','rc','lit','dgn'],RKS=['ex','wu','br','mu','talkT','sayT','fl','stun','par'],RKU=['kt'],RKD=['roll'];
+const RKV=['hide','s','gun','mk','sneak','hid','cr','face','fl2','hold','mood','fighting','hp','strip','rk','kd','stiff','wet','shdd','fi','ps','vis','ra','fa','rc','lit','dgn','fb9','nat9'],RKS=['ex','wu','br','mu','talkT','sayT','fl','stun','par'],RKU=['kt'],RKD=['roll'];
 const recOn=()=>REC&&!REP&&(MODE==='play'||MODE==='dead')&&!loading;
 const recEv=(k,a)=>{if(recOn()&&!RVW&&!RDP)REC.ev.push([REC.rt,k,a])};
 const rid=o=>o===G.P?-1:(o&&o._r!==undefined?o._r:null);
@@ -21,6 +21,7 @@ function recDif(q,o,isP){const c=q.c,d={};let n=0;const set=(k,v,s)=>{const w=s=
  const tm=(k,v,s)=>{const p=c[k];if(v===null){if(p){c[k]=null;d[k]=null;n++}return}const pr=p?p[0]+s*(REC.rt-p[1]):-99;if(!p||Math.abs(pr-v)>.09||(v<=0)!==(p[0]<=0)&&s<0){c[k]=[v,REC.rt];d[k]=[v,REC.rt];n++}};
  for(const k of RKU)tm(k,o.s==='ko'||o.s==='dead'?o[k]??0:null,1);tm('roll',o.roll>0?o.roll:null,-1);
  const A=o.act;if(typeof A==='string')set('acs',A);else if(A){set('ack',A.k+A.d,A.k+A.d);if(d.ack!==undefined)d.ack=[A.k,A.d];tm('act_',A.t,1)}else{if(c.ack){c.ack=0;d.ack=0;n++}c.act_=null;if(c.acs)set('acs','')}
+ if(o.nd9)set('nd9',[...o.nd9],o.nd9.join());
  if(o.imp)set('imp',[...o.imp],o.imp.join());
  {const m=o.mv0||null;if(q.mo!==m){q.mo=m;d.mv=m?{m:m.m,d:m.d,a:m.a,wd:m.wd,kill:m.kill,i:m.i,front:m.front,x:m.x,y:m.y,o:m.o,ox:m.ox,oy:m.oy,onx:m.onx,ony:m.ony,e:rid(m.e),e2:m.e2?rid(m.e2):null}:0;n++;if(isP&&m)REC.hl.push([REC.rt,m.d+.35,'mv',rid(m.e),m.kill?1:0]);c.mt=null}if(m&&isP)tm('mt',m.t,1)}
  {const m=o.drag||null;if(isP&&q.dg!==m){q.dg=m;d.drag=m?rid(m):null;n++}}
@@ -70,7 +71,7 @@ function repDel(r){if(!r.on)return;r.on=0;const o=r.o,h=W3.hs.get(o);G.E=G.E.fil
 const repE=i=>i===-1?G.P:i===null||i===undefined?null:REP.ents[i]&&REP.ents[i].o;
 /* áp thay đổi rời rạc vào người */
 function repDif(r,d,isP){const o=r.o,v=r.v;for(const k in d){const x=d[k];if(RKV.includes(k)){if(k==='fi')v.fi=x;else if(k==='dgn'){if(x&&!o.dis){const e=REP.ents.find(q=>q.o.no===x&&q.q.kind==='e');o.dis={no:x};if(e&&W3)reLam(lookDis(e.o))}else if(!x&&o.dis){o.dis=null;if(W3)reLam(lookLam())}}else o[k]=x===null?undefined:x}else if(RKS.includes(k)){o[k]=k==='stun'||k==='fl'?(x?(k==='fl'?.1:1):0):x}
-  else if(k==='kt'){v.kt=x;if(x)o.kt=x[0]}else if(k==='roll'){v.roll=x;o.roll=x?x[0]:0}else if(k==='ack'){v.ack=x;o.act=x?{k:x[0],d:x[1],t:0}:null}else if(k==='act_')v.at=x;else if(k==='acs')o.act=x||null;else if(k==='imp')o.imp=x;
+  else if(k==='kt'){v.kt=x;if(x)o.kt=x[0]}else if(k==='roll'){v.roll=x;o.roll=x?x[0]:0}else if(k==='ack'){v.ack=x;o.act=x?{k:x[0],d:x[1],t:0}:null}else if(k==='act_')v.at=x;else if(k==='acs')o.act=x||null;else if(k==='imp')o.imp=x;else if(k==='nd9')o.nd9=x;
   else if(k==='mv'){o.mv0=x?{m:x.m,d:x.d,a:x.a,wd:x.wd,kill:x.kill,i:x.i,front:x.front,x:x.x,y:x.y,o:x.o,ox:x.ox,oy:x.oy,onx:x.onx,ony:x.ony,e:repE(x.e),e2:repE(x.e2),t:0}:null;v.mt=null;if(x)o.dg=0}else if(k==='mt')v.mt=x;else if(k==='drag')o.drag=repE(x);
   else if(k==='shd'){if(o.shd&&o.shd.e)o.shd.e.shd=0;const e=repE(x);o.shd=e?{e,hp:3,t:0}:null;if(e)e.shd=1}else if(k==='bo')o.bo={t:0,d:x.d,p:x.p,a:o.a};else if(k==='bot')v.bot=x;else if(k==='gone'){x?repDel(r):repAdd(r)}}}
 function repPos(r,t){const q=r.q,o=r.o,T=q.T;let i=r.i;while(i+1<T.length&&T[i+1]<=t)i++;r.i=i;if(!T.length)return;if(i+1<T.length&&T[i]<=t){const u=cl((t-T[i])/(T[i+1]-T[i]),0,1),dx=q.X[i+1]-q.X[i],dy=q.Y[i+1]-q.Y[i];if(Math.abs(dx)+Math.abs(dy)>46){o.x=q.X[i];o.y=q.Y[i];o.a=q.A[i]}else{o.x=q.X[i]+dx*u;o.y=q.Y[i]+dy*u;o.a=q.A[i]+ang(q.A[i],q.A[i+1])*u}}else{o.x=q.X[i];o.y=q.Y[i];o.a=q.A[i]}}
@@ -83,8 +84,8 @@ function repState(t,quiet){const R=REP.R,I=REP.i,L=[[REP.pe,1],...REP.ents.map(r
  while(I.ev<R.ev.length&&R.ev[I.ev][0]<=t){const[,k,a]=R.ev[I.ev++];repEv(k,a,quiet)}
  G.t=t;return cut}
 const rarg=a=>a.map(v=>v&&v._p?G.P:v&&v._r!==undefined&&!v.boss?repE(v._r):v&&v._q?{a:v.a,wd:v.wd,d:v.d,e:repE(v.e),m:v.m,o:v.o,ox:v.ox,oy:v.oy,onx:v.onx,ony:v.ony}:v);
-function repEv(k,a,quiet){if(!W3)return;const loud=!quiet&&REP.q<1.7&&REP.pl;if(k[0]==='a'&&k[1]==='_'){if(!loud)return;const n=k.slice(2);if(n==='say'){AU.say(a[0],a[1]);REP.st=[a[0]==='lam'?'':a[0],a[1],Math.max(2,a[1].length*.07)]}else AU[n](...a);return}
- if(quiet&&k!=='fx'&&k!=='bigHit')return;RDP++;const s0=G.shake,on=AU.on;if(!loud)AU.on=false;try{const b=rarg(a);if(k==='fx'&&b[0]==='ring'){}else if(k==='fx'){if(!(quiet&&b[0]!=='blood'&&b[0]!=='relit'))W3.fx(...b)}else if(k==='bigHit')bigHit(...b);else if(k==='spurt')b[0]&&spurt(...b);else if(k==='lia')b[0]&&lia(...b);else if(k==='ho')b[0]&&ho(...b);else if(k==='wallRun')wallRun(...b);else if(k==='drop1')drop1(...b);else if(k==='hitBody')hitBody(...b);else if(k==='lens')loud&&lens(...b);else if(k.startsWith('x_')&&b[1])EVX[k.slice(2)](...b)}catch(e){}finally{RDP--;AU.on=on;G.slow=0}}
+function repEv(k,a,quiet){if(!W3)return;const loud=!quiet&&REP.q<1.7&&REP.pl;if(k[0]==='a'&&k[1]==='_'){if(!loud)return;const n=k.slice(2);if(n==='say'){AU.say(a[0],a[1]);REP.st=[a[0]==='lam'?'':a[0],a[1].replace('|',' '),Math.max(2,a[1].length*.07)]}else AU[n](...a);return}
+ if(quiet&&k!=='fx'&&k!=='bigHit')return;RDP++;const s0=G.shake,on=AU.on;if(!loud)AU.on=false;try{const b=rarg(a);if(k==='fx'&&b[0]==='ring'){}else if(k==='fx'){if(!(quiet&&b[0]!=='blood'&&b[0]!=='relit'))W3.fx(...b)}else if(k==='bigHit')bigHit(...b);else if(k==='spurt')b[0]&&spurt(...b);else if(k==='lia')b[0]&&lia(...b);else if(k==='ho')b[0]&&ho(...b);else if(k==='thai')b[0]&&thai(...b);else if(k==='wallRun')wallRun(...b);else if(k==='drop1')drop1(...b);else if(k==='manhSon')b[0]&&manhSon(...b);else if(k==='hitBody')hitBody(...b);else if(k==='lens')loud&&lens(...b);else if(k.startsWith('x_')&&b[1])EVX[k.slice(2)](...b)}catch(e){}finally{RDP--;AU.on=on;G.slow=0}}
 /* nhảy tới một chỗ: lùi thì dựng lại từ đầu, tiến thì tua im lặng */
 function repSeek(t){const r=REP;t=cl(t,0,r.R.rt-.05);const go=()=>{if(t<r.t){r.t=t;repBuild()}else{r.t=t;repState(t,1)}W3.pn.a.length=W3.pa.a.length=0;W3.bl.up(6);if(W3.sp)W3.sp.length=0;for(const h of W3.hs.values()){h.px=undefined;h.ry=undefined}repSnap();r.end=0;repUi()};if(t<r.t-.3)heavy('Đang tua lại',go);else go()}
 function repSnap(){const P=G.P;REP.cx=P.x/T;REP.cz=P.y/T;REP.cy=.95;REP.k=0;REP.shot=null}

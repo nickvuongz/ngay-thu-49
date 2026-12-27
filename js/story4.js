@@ -20,7 +20,7 @@ Object.assign(META,{
  giau:[['Ngủ trong đó nhé. Cần gì cứ gọi, tôi không nghe đâu.','dua'],['Bạn có thấy gì không? Tôi cũng không.','dua'],['Nhà cửa phải gọn gàng chứ.','dua']],
  tron:[['Chật quá. Bạn nhích qua bên kia một chút.','dua'],['Mùi long não. Y như hồi nhỏ chơi trốn tìm.','dua']],
  keo2:[['Vào đây ngồi chơi.','lanh']],
- lia:[['Anh làm rơi đồ kìa.','lanh'],['Cái này lắp lại được không nhỉ?','dua']],
+ lia:[['Anh làm rơi đồ kìa.','lanh'],['Cái này lắp lại được không nhỉ?|Hướng dẫn mất rồi.','dua'],['Chia phần cho đều.|Phần tôi thì thôi.','dua'],['Hoá ra bên trong cũng chỉ có thế.','lanh']],
  soi:[['Nồi nước trào rồi. Vặn nhỏ lửa giúp tôi.','dua'],['Đang ngon trớn. Đừng ai gọi điện nhé.','dua']]});
 /* lính: thêm phản ứng; tường tự đổi chỗ, đồ mới */
 Object.assign(BARK,{
@@ -34,7 +34,7 @@ Object.assign(META,{
  xin:[['Mẹ già thì về mà ăn cơm với mẹ.','lanh'],['Ba đồng? Bên kia trả năm đấy.','dua']]});
 /* ===== NHỊP GIỮA MÀN =====  goi: chú Tư gọi bộ đàm (biết hơi nhiều), loa: trùm nói trên loa, tin: Lam tìm ra điều gì, ve: trùm mất bình tĩnh */
 FT.nhip=[
- {goi:[['tu','Lam à? Chìa ở trong két, dãy cuối, bên trái. …Chú đoán thế.','dua'],['lam','Chú đoán giỏi thật.','lanh']],
+ {goi:[['tu','Lam à? Không nói được thì gõ hai cái nhé. Chìa ở trong két, dãy cuối, bên trái. …Chú đoán thế.','dua'],['lam','Chú đoán giỏi thật.','lanh']],
   loa:[['keo','Alô, alô. Đứa nào cầm nhầm ổ khoá số chín thì trả đây. Tao không mắng.','dua'],['lam','Chìa của cả bến mà để mất ổ khoá. Giỏi.','dua']],
   tin:[['lam','Phiếu giao khoá đêm mười tám. Một ổ, cho cửa trước. Vậy cửa sau ai lo?','nghi']],
   ve:[['keo','Sao dãy sau im thế? Thôi chết. Khoá hết lại! Khoá cả cái cửa tao đang đứng!','hoang']]},
@@ -46,7 +46,7 @@ FT.nhip=[
   loa:[['ngan','Khách đang trốn trong hậu trường, mời ra sàn nhảy. Đi đôi giày đẹp thế mà trốn thì phí.','dua'],['lam','Máy quay nét thật. Thấy cả giày.','dua']],
   tin:[['lam','Mười giờ đêm mười tám có người gọi tới đây. Gọi từ buồng điện thoại trước cửa quán nhà tôi.','nghi']],
   ve:[['ngan','Thôi, hết giờ trốn tìm. Các em khoá cửa. Đèn mờ xuống cho chị, da chị dạo này khô.','lanh']]},
- {goi:[['tu','Kế toán hả? Nghề đó hiền lắm cháu. Ngồi cộng sổ cả ngày, hại được ai đâu.','am'],['lam','Để cháu hỏi thử xem.','lanh']],
+ {goi:[['tu','Kế toán hả? Nghề đó hiền lắm cháu. Ngồi cộng sổ cả ngày, hại được ai đâu.','am'],['lam','Hiền thế thì phải tới chào một câu.','lanh']],
   loa:[['dau','Thông báo. Khách không có phiếu hẹn vui lòng đứng yên, để được bắn theo thứ tự ạ.','tinh'],['lam','Tới để bị bắn cũng phải lấy số.','dua']],
   tin:[['lam','Tờ nào cũng viết sai tr với ch. Kiểu chữ này tôi thấy ở đâu rồi.','nghi']],
   ve:[['dau','Kho lưu trữ có người ạ? Thế ai ký biên bản có người ạ?','hoang']]},
@@ -63,7 +63,7 @@ FT.nhip=[
   tin:[['lam','Cái phao cứu sinh, còn dính rong. Ai bơi được từ ngoài kia vào tận đây?','nghi']],
   ve:[['trach','Chó im hết rồi. Tao ghét nhất lúc chó im.','tham']]},
  null,
- {goi:[['khoi','Chị ơi, em nghe thấy tiếng chị rồi. Em để phần mì đấy. Đừng bắn vội nhé.','am'],['lam','Có hành không?','lanh']],
+ {goi:[['khoi','Chị ơi, nghe tiếng chân là em biết chị rồi. Em để phần mì đấy. Đừng bắn vội nhé.','am'],['lam','Có hành không?','lanh']],
   loa:[['nam','Cháu vào tới nhà trên rồi à? Bỏ giày ngoài cửa nhé, sàn chú mới lau.','am'],['lam','Đêm nào chú cũng biết tôi đang đứng ở đâu.','lanh']],
   tin:[['lam','Sổ cháo. Bốn mươi bốn trang. Từ trang ba mươi trở đi không ghi tiền nữa.','buon']],
   ve:[['nam','Thôi, sổ sắp khoá rồi. Cháu ra đây, chú cộng cho xong dòng cuối.','met']]}];
@@ -79,7 +79,7 @@ Object.assign(META,{
  mt_phuy:[['Trên thùng có ghi chữ dễ cháy. Tôi có đọc đấy chứ.','dua']],
  mt_roi:[['Đứng dưới hàng treo là sai quy định rồi.','lanh']],
  mt_day:[['Đi đứng phải nhìn chân chứ.','lanh']],
- dau2:[['Mất đầu vì công việc. Có thật luôn.','dua']],
+ dau2:[['Mất đầu vì công việc. Có thật luôn.','dua'],['Đi mà không mang theo đầu.|Ông Bảy mắng câu này suốt.','dua']],
  bien2:[['Bạn chọn bộ này đấy nhé. Muỗi đốt tôi chứ có đốt bạn đâu.','dua'],['Ra biển thì đúng rồi. Ra bến cảng lúc nửa đêm thì hơi khác.','dua'],['Hỏi súng cất ở đâu à? Thôi, đừng hỏi.','dua']],
  lai9:[['Lần trước cửa không ở đây. Hay tôi nhớ nhầm?','nghi'],['Họ sửa lại nhà à? Nhanh thật.','dua']]});
 
