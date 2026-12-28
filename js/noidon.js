@@ -11,7 +11,7 @@ function neVe(x,y,k=1){if(SV.va===0||RM9||RED||!W3||clock-VA9.l<1.3)return;VA9.l
 /* ---------- tiếng: mỗi lần nối lên một nốt ---------- */
 {const s0=AU.sfx;AU.sfx=function(n,v=1){if(n!=='noi9')return s0.call(this,n,v);const c=this.c;if(!c||!this.on)return;const t=c.currentTime,N=[0,3,5,7,10,12,15][Math.min(6,v|0)],f=293.7*2**(N/12);this.osc(f,t,.55,.20,{w:'triangle'});this.osc(f*2.01,t,.30,.07,{w:'sine'});this.osc(74,t,.22,.34,{to:44});this.noise(t,.05,.16,900)}}
 /* ---------- tìm người kế tiếp ---------- */
-const NOIC=e=>typeof quCo==='function'&&quCo('lien')?0:e.s==='combat'||e.s==='wake'?.46:.24,NOIN=()=>typeof SK==='function'&&SK('d5')?6:5;
+const NOIC=e=>typeof quCo==='function'&&quCo('lien')?0:e.s==='combat'||e.s==='wake'?.46:.30,NOIN=()=>typeof SK==='function'&&SK('d5')?4:3;
 function noiTim(P,cu){let b=null,bs=1e9;const ng=P.ng||0;for(const e of G.E){if(!act(e)||e===cu||e.boss||e.t==='dog'||e.min||e.vai==='khien'&&!(e.stun>0)&&e.s==='combat'||e.t==='armor'&&!(e.stun>0)||e.hide||e.s==='sur'||e.doi>0)continue;const d=hyp(e.x-P.x,e.y-P.y);if(d>84||d<6)continue;if(ng<NOIC(e))continue;if(!los(P.x,P.y,e.x,e.y))continue;const a=Math.atan2(e.y-P.y,e.x-P.x);if(!clear(P,e.x-Math.cos(a)*9,e.y-Math.sin(a)*9))continue;const s=d+Math.abs(ang(P.a,a))*9+(e.s==='combat'?12:0);if(s<bs){bs=s;b=e}}return b}
 const NOIT=['','','Nối hai','Nối ba','Nối bốn','Nối năm','Nối sáu'];
 function noiMo(q){const P=G.P;if(!P||P.hp<=0||XM&&(XM.noT||XM===MODES.quet)||G.D.dream||G.fight||P.shd||P.drag)return;const n=q.lk9||1;if(n>=NOIN())return noiKet(n,q);const e=noiTim(P,q.e);if(!e)return noiKet(n,q);G.noi={e,n,t:(SV.diff>=2?.85:1.05),k:q.kill?1:0,r:0};G.cine={t:G.noi.t,x:(P.x+e.x)/2,y:(P.y+e.y)/2,z:.62,dai:1,lan9:n,a:Math.atan2(e.y-P.y,e.x-P.x)};once3('noi9',TOUCH?'Nối đòn: còn kẻ khác trong tầm thì bấm Nối để lao sang. Tốn nhịp, càng bị lộ càng tốn.':'Nối đòn: còn kẻ khác trong tầm thì nhấn E để lao sang. Tốn nhịp, càng bị lộ càng tốn.',4.5)}
@@ -42,8 +42,8 @@ const THM=[4,10,20],THN=['','Quen tay','Thuần','Nhập hồn'],thB=id=>{const 
 /* sổ đòn: ghi số lần và độ thuần */
 {const s0=sdHint;sdHint=function(m){const n=(SV.thd||{})[m.id]||0,b=thB(m.id);if(!n||m.env||m.trap)return s0(m);const nx=THM.find(x=>x>n);return s0(m)+'. '+(b?THN[b]+', ':'')+n+' lần'+(nx?', còn '+(nx-n)+' lần nữa thì '+THN[THM.indexOf(nx)+1].toLowerCase():'')}}
 {const g0=ganToi;ganToi=function(){const L=g0();let b=null,bn=9;for(const id in SV.thd||{}){const n=SV.thd[id],nx=THM.find(x=>x>n);if(!nx||n<2)continue;const m=MOVES.find(m=>m.id===id);if(m&&nx-n<bn){bn=nx-n;b=[m.n+': còn '+bn+' lần nữa thì '+THN[THM.indexOf(nx)+1].toLowerCase(),n,nx,n/nx]}}if(b&&bn<=3)L.unshift(b);return L.slice(0,3)}}
-ACH.push(['noi3','Một hơi ba người','Nối đòn hạ ba người liền',150,()=>(TT().noi||0)>=1],['noi5','Không kịp chớp mắt','Nối đòn hạ năm người liền',350,()=>!!(G&&G.st&&G.st.noi>=5)||(TT().noi5||0)>0],['thuan','Tay quen việc','Có mười đòn từ mức thuần trở lên',300,()=>Object.keys(SV.thd||{}).filter(k=>thB(k)>=2).length>=10]);
-{const c0=achCheck;achCheck=function(){if(G&&G.st&&G.st.noi>=5)TT().noi5=1;return c0()}}
+ACH.push(['noi3','Một hơi ba người','Nối đòn hạ ba người liền',150,()=>(TT().noi||0)>=1],['noi5','Không kịp chớp mắt','Nối đòn hạ bốn người liền (cần chiêu Khiếp vía)',350,()=>!!(G&&G.st&&G.st.noi>=4)||(TT().noi5||0)>0],['thuan','Tay quen việc','Có mười đòn từ mức thuần trở lên',300,()=>Object.keys(SV.thd||{}).filter(k=>thB(k)>=2).length>=10]);
+{const c0=achCheck;achCheck=function(){if(G&&G.st&&G.st.noi>=4)TT().noi5=1;return c0()}}
 Object.assign(META,{noi:[['Bốn người một hơi.|Tính tiền chung hay tính riêng?','dua','chi'],['Tôi chưa kịp đếm.|Để tôi đếm giày.','tinh','khoanh'],['Ai dạy bạn bấm nhanh vậy?|Tay tôi còn chưa theo kịp.','ngac','vuon']]});
 /* chụp đèn nằm giữa máy quay và đòn đánh thì khoét đi, chỉ trong lúc quay cận */
 const UCA9={value:new THREE.Vector4(0,0,0,0)};

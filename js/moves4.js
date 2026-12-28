@@ -24,7 +24,7 @@ const MVN4=[
   V:[[0,{px:-.24}],[.24,{dy:-.5}],[.40,{px:-.24}],[.42,{cx:-.20,dx:-.20,l:[.30,-.10,.10],r:[-.30,-.10,.10],dy:0}],[.60,{hy:-.06,px:-.30}],[1,{hy:-.3,px:-.4}]],ev:[[.30,'sfx','matau',1.4],[.395,'cat2'],[.40,'chem',1.4],[.41,'lungm',.36],[.86,'gio']],end:[.52,1.4,.4,1.0]}];
 for(const m of MVN4){m.moi4=1;m.A=bake1(m.A,ST0);m.V=bake1(m.V,VI0);MOVES.push(m)}
 Object.assign(EVX,{/* cắt nếu bật Đứt lìa: Tất cả, không thì chỉ phun */catd(q,e,v){if(LIAB())EVX.cat(q,e,v);else{bigHit(e.x/T,e.y/T,q.a,.6);AU.sfx('dam')}},
- cat2(q,e){for(const o of[e,q.e2]){if(!o)continue;o.wet=1;spurt(o,'gay',1.5,1.1);if(LIAB()&&Math.random()<.6&&typeof thai==='function'&&thai(o,['ba','cheo','x','bon','tu'][Math.random()*5|0],q.a,1.1,{cho:.22}));else if(LIAB())lia(o,Math.random()<.6?'dau':'cheoL',q.a,1.1);else bigHit(o.x/T,o.y/T,q.a,.6)}AU.sfx('rach')},
+ cat2(q,e){for(const o of[e,q.e2]){if(!o)continue;o.wet=1;spurt(o,'gay',1.5,1.1);if(LIAB())lia(o,'dau',q.a-1.4,1.1);else bigHit(o.x/T,o.y/T,q.a,.6)}AU.sfx('rach')},
  nong9(q,e){const P=G.P;FX('muzzle',P.x+Math.cos(q.a)*4,P.y+Math.sin(q.a)*4,{a:q.a,s:1.0,p:1});G.shake=Math.max(G.shake,.22);hear(P.x,P.y,120,'shot');const A=P.am.revol;if(A&&A[0]>0)A[0]--},
  ten9(q,e){const h=W3&&W3.hs.get(e);G.shake=Math.max(G.shake,.12);G.slow=Math.max(G.slow,.26);if(!h)return;const m=new THREE.Mesh(gunMesh('muiten','thep'),litMat({},{char:1}));m.position.set(0,.06*h.D.s,.02);m.rotation.y=Math.PI;m.castShadow=true;h.B.chest.add(m);const A=G.P.am.no;if(A&&A[0]>0)A[0]--}});
 /* ---------- họ đòn: để không lặp cảm giác ---------- */

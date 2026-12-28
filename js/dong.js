@@ -14,7 +14,7 @@ function cvMake(F,m,vic){const T=F.map(f=>f[0]),n=T.length,I=m?d9I(m):[],C={n,T,
   for(let i=1;i<n-1;i++){const p=d[i-1],q=d[i];if(p*q>0){const h0=T[i]-T[i-1],h1=T[i+1]-T[i],w1=2*h1+h0,w2=h1+2*h0;a[i]=b[i]=(w1+w2)/(w1/p+w2/q)}}
   for(let i=0;i<n;i++)if(imp[i]&&!rt){if(!vic&&i>0&&Math.abs(d[i-1])>.6)a[i]=d[i-1]*2.1;if(vic&&i<n-1&&Math.abs(d[i])>.4)b[i]=d[i]*2.3}return{V,a,b}};
  for(const k of K){if(k==='g'||k==='pl'||k==='pr')continue;const v0=F.map(f=>f[1][k]);if(v0.some(Array.isArray)){const L=Math.max(...v0.map(v=>Array.isArray(v)?v.length:0));C.k[k]=[];for(let j=0;j<L;j++)C.k[k].push(line(v0.map(v=>Array.isArray(v)?v[j]??0:0)));C.k[k].arr=1}
-  else{C.k[k]=[line(v0.map(v=>typeof v==='number'?v:typeof v==='string'&&v[0]==='W'?+v.slice(1)||0:0),k==='pz'||k==='px'||k==='yaw')];if(v0.includes('knee'))C.k.hk9=[line(v0.map(v=>v==='knee'?1:0))];if(v0.some(v=>typeof v==='string'&&v[0]==='W'))C.k.pw9=[line(v0.map(v=>typeof v==='string'&&v[0]==='W'?1:0),1)]}}
+  else{C.k[k]=[line(v0.map(v=>typeof v==='number'?v:typeof v==='string'&&/^-?W/.test(v)?+v.replace(/^-?W/,'')||0:0),k==='pz'||k==='px'||k==='yaw')];if(v0.includes('knee'))C.k.hk9=[line(v0.map(v=>v==='knee'?1:0))];if(v0.some(v=>typeof v==='string'&&/^-?W/.test(v)))C.k.pw9=[line(v0.map(v=>typeof v==='string'?v[0]==='W'?1:v[0]==='-'?-1:0:0),1)]}}
  /* tay bám: hết tên điểm bám thì sức bám phải tắt dần, không buông trong một khung */
  for(const p in D9PIN){const N=F.map(f=>f[1][p]||null),w=F.map((f,i)=>N[i]?+f[1][D9PIN[p]]||0:0);if(w.some(x=>x>0)){C.pin[p]={N,w}}}return C}
 const cvOf=(F,m)=>{let c=CV9.get(F);if(!c){c=cvMake(F,m,m&&F!==m.A);CV9.set(F,c)}return c};
